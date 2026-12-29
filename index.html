@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Портфоліо дизайнера</title>
+<meta name="description" content="Портфоліо дизайнера: моушн, інтерфейси та айдентика.">
+<meta name="theme-color" content="#060606">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TEMSHCHIK. Дизайн, який рухається">
+<meta property="og:description" content="Портфоліо дизайнера: моушн, інтерфейси та айдентика.">
+<meta property="og:url" content="https://nezeriyawallet.github.io/temshchik/">
+<meta property="og:image" content="https://nezeriyawallet.github.io/temshchik/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght,CRSV,SHRP@100..900,0,0..100&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#060606;--ink:#f2f2f2;--dim:#b8b8b8;--tg:#fff;--silver:#dcdcdc;--dark:#0d0d0d}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Geologica,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+h1,h2,p{margin:0}
+h1,h2{font-weight:700;font-variation-settings:"SHRP" 100;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+svg{display:block}
+#bg,#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main{position:relative;z-index:1;overflow-x:clip}
+
+/* скло */
+.glass{position:relative;background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.45),inset 0 -1px 1px rgba(255,255,255,.16),inset 0 0 14px rgba(255,255,255,.07),0 14px 40px rgba(0,0,0,.35)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:28px;font-weight:600;white-space:nowrap;cursor:pointer;transition:scale .5s cubic-bezier(.2,1.8,.4,1)}
+.btn{translate:var(--mx,0) var(--my,0);transition:scale .5s cubic-bezier(.2,1.8,.4,1),translate .35s cubic-bezier(.2,1.2,.4,1)}.btn:hover{scale:1.05}.btn:active{scale:.95}
+.btn.solid{background:var(--ink);color:#090909}
+.btn svg{width:20px;height:20px;fill:currentColor}
+
+/* початок */
+.hero{height:200vh}
+.hs{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,3.4vh,36px);padding:92px 20px 34px;text-align:center}
+.slot{width:min(760px,92vw,78vh);aspect-ratio:1440/990;flex:none}
+.slot svg{width:100%;height:100%;display:none;overflow:visible}
+.flat .slot svg{display:block}
+h1{font-size:clamp(38px,6.6vw,92px)}
+h1 .w{display:inline-block;white-space:nowrap}
+h1 .w span{display:inline-block}
+.ht{display:grid;justify-items:center;gap:clamp(14px,2.6vh,28px);will-change:transform,opacity}
+.hero p{color:var(--dim);max-width:44ch}
+.motion h1 .w span{animation:rise 1.1s cubic-bezier(.16,1.2,.3,1) backwards;animation-delay:calc(var(--t0,.7s) + var(--i)*.035s)}
+@keyframes rise{from{opacity:0;translate:0 90px;rotate:14deg;scale:.5}}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.motion .hero .in{animation:up 1s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--d)}
+@keyframes up{from{opacity:0;translate:0 40px}}
+
+/* роботи: галерея */
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;pointer-events:auto}
+.works{position:relative;min-height:100svh;margin-top:-85vh;padding:92px 0 10vh;overflow:clip;--cw:min(760px,78vw,calc((100svh - 330px)*1.6))}
+.works .hd{width:min(1240px,calc(100vw - 40px));margin:0 auto;display:flex;align-items:end;justify-content:space-between;gap:20px}
+.works h2{font-size:clamp(40px,6vw,88px)}
+.arr{display:flex;gap:10px}.arr button,#shut{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;flex:none;transition:scale .4s cubic-bezier(.2,1.8,.4,1),opacity .3s}.arr button:active,#shut:active{scale:.9}.arr button:disabled{opacity:.35;cursor:default}
+.arr svg,#shut svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.track{display:flex;gap:clamp(16px,3vw,44px);padding:44px calc(50vw - var(--cw)/2) 40px;overflow-x:auto;overflow-y:clip;scrollbar-width:none;scroll-snap-type:x mandatory;cursor:grab;touch-action:pan-x pan-y;-webkit-user-select:none;user-select:none}
+.track::-webkit-scrollbar{display:none}.track.drag{scroll-snap-type:none;cursor:grabbing}.track.drag *{cursor:grabbing}
+.wcard{flex:none;width:var(--cw);scroll-snap-align:center;text-align:left;border-radius:30px;perspective:1400px;cursor:pointer}
+.wcard>span{display:block;will-change:transform}
+.cover{display:block;position:relative;aspect-ratio:1.6;border-radius:30px;overflow:hidden;background:linear-gradient(150deg,color-mix(in srgb,var(--c),#fff 13%),var(--c) 60%);box-shadow:0 0 0 1px rgba(255,255,255,.16),0 40px 80px rgba(0,0,0,.55)}
+.cover::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.3);background:radial-gradient(circle 360px at var(--gx,50%) var(--gy,-60%),rgba(255,255,255,.2),transparent)}
+.cover video,.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 6px 0}
+.cap b{display:block;font-size:clamp(21px,2.3vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.15}.cap small{display:block;font-size:15px;color:var(--dim);margin-top:3px}
+.cap u{flex:none;text-shadow:none;text-decoration:none;height:44px;line-height:44px;padding:0 20px;border-radius:22px;background:rgba(255,255,255,.12);font-weight:600;font-size:15px;transition:background .3s,color .3s}.wcard:hover .cap u{background:#fff;color:#0c0c0c}
+
+/* відеопрезентації */
+.videos{position:relative;min-height:100svh;padding:92px 0 12vh;overflow:clip;--vw:min(280px,21vw,calc((100svh - 330px)*.5625))}
+.videos .hd{width:min(1240px,calc(100vw - 40px));margin:0 auto}.videos h2{font-size:clamp(28px,6vw,88px)}
+.vtrack{display:flex;justify-content:center;gap:clamp(16px,2.4vw,32px);padding:48px 20px 30px}
+.vcard{flex:none;width:var(--vw);text-align:left;cursor:pointer;perspective:1200px;border-radius:28px}
+.vcard>span{display:block;will-change:transform}
+.vc{display:block;position:relative;aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:#0b0b0b;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 34px 70px rgba(0,0,0,.6);transition:rotate .6s cubic-bezier(.16,1,.3,1),scale .6s cubic-bezier(.2,1.5,.4,1)}
+.vc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.vc i{position:absolute;left:12px;bottom:12px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(12,12,12,.72);box-shadow:inset 0 1px 1px rgba(255,255,255,.35);transition:background .3s,color .3s}.vc i svg{width:20px;height:20px;fill:currentColor;margin-left:2px}
+.vcard .cap{padding:16px 4px 0}.vcard .cap b{font-size:clamp(18px,1.6vw,22px)}
+@media(hover:hover){.vcard:hover .vc{scale:1.04}.vcard:hover .vc i{background:#fff;color:#0c0c0c}}
+#reel{background:none;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+#reel[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;height:100dvh}
+.dim{position:absolute;inset:0;background:#050505}
+.rtop,.rmid,.rbar{position:relative}
+.rtop{z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:max(14px,env(safe-area-inset-top)) 20px 10px}.rtop b{display:block;font-size:20px;line-height:1.2;letter-spacing:-.02em}.rtop small{display:block;font-size:15px;color:#a8a8a8}
+.rb{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#1f1f1f;color:#fff;transition:background .3s,color .3s,scale .4s cubic-bezier(.2,1.8,.4,1)}.rb:active{scale:.9}.rb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){.rb:hover{background:#fff;color:#0a0a0a}}
+.rmid{display:flex;align-items:center;justify-content:center;gap:clamp(20px,5vw,80px);min-height:0;container-type:size}
+.rbox{position:relative;flex:none;width:min(calc(100cqw - 24px),56.25cqh);aspect-ratio:9/16;perspective:1500px;cursor:pointer}
+.rv,.ghost{position:absolute;inset:0;width:100%;height:100%;border-radius:26px;overflow:hidden;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.16);will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.ghost{display:none;pointer-events:none}.rv video{width:100%;height:100%;display:block;object-fit:cover}
+.rbar{z-index:3;display:flex;align-items:center;gap:14px;width:min(620px,100%);margin:auto;padding:12px 20px max(16px,env(safe-area-inset-bottom))}.rbar time{font:500 14px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:#b5b5b5;min-width:4ch;text-align:right}
+#rplay .p1{fill:currentColor}#rplay .p2,#reel.play #rplay .p1{display:none}#reel.play #rplay .p2{display:block;stroke-width:3.400}
+#rsound .off,#rsound[aria-pressed=false] .on{display:none}#rsound[aria-pressed=false] .off{display:block}
+#rseek{flex:1;min-width:0;height:44px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:none}
+#rseek::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:linear-gradient(90deg,#fff var(--p,0%),#3b3b3b var(--p,0%))}
+#rseek::-moz-range-track{height:5px;border-radius:3px;background:linear-gradient(90deg,#fff var(--p,0%),#3b3b3b var(--p,0%))}
+#rseek::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;margin-top:-6px;border-radius:50%;background:#fff}
+#rseek::-moz-range-thumb{width:17px;height:17px;border:0;border-radius:50%;background:#fff}
+@media(max-width:860px){
+ .videos{padding:84px 0 9vh;--vw:min(76vw,calc((100svh - 270px)*.5625))}
+ .videos h2{font-size:clamp(28px,9.4vw,60px)}.vtrack{justify-content:flex-start;gap:14px;padding:28px calc(50vw - var(--vw)/2);overflow-x:auto;overflow-y:clip;scrollbar-width:none;scroll-snap-type:x mandatory}.vtrack::-webkit-scrollbar{display:none}.vcard{scroll-snap-align:center}.vcard .cap b{font-size:19px}
+ #rprev,#rnext{display:none}.rmid{gap:0}
+}
+
+/* сторінка роботи */
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#070707;color:var(--ink);overflow:hidden auto;overscroll-behavior:contain}
+dialog::backdrop{background:none}
+#shut{position:fixed;z-index:2;right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));background:rgba(28,28,28,.94);color:#fff;box-shadow:inset 0 1px 1px rgba(255,255,255,.35),0 14px 34px rgba(0,0,0,.5)}
+.page{min-height:calc(100% + 1px);width:min(1240px,calc(100vw - 40px));margin:auto;padding:clamp(84px,13vh,140px) 0 12vh}
+.page h2{font-size:clamp(46px,9vw,132px)}.page .sub{font-size:clamp(17px,1.6vw,21px);line-height:1.5;color:#cdcdcd;max-width:52ch;margin:20px 0 30px}
+.lead-v{position:relative;aspect-ratio:1.6;margin-top:clamp(36px,6vh,64px);border-radius:30px;overflow:hidden;background:#050505;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 40px 90px rgba(0,0,0,.6)}.lead-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.part{margin-top:clamp(72px,14vh,150px)}
+.part h3{margin:0 0 8px;font-size:clamp(30px,4vw,56px);line-height:1.05;letter-spacing:-.03em;font-variation-settings:"SHRP" 100}.part p{color:var(--dim);max-width:52ch;margin-bottom:30px}
+.show{display:grid;grid-template-columns:minmax(0,1fr) 21.7%;gap:34px;align-items:center;perspective:1800px}
+.scr{position:relative;overflow:hidden;background:#050505;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 0 0 8px rgba(255,255,255,.06),0 40px 90px rgba(0,0,0,.6)}
+.scr.d{aspect-ratio:1.6;border-radius:20px}.scr.m{aspect-ratio:586/1268;border-radius:34px}
+.scr video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.motion .part>*{opacity:0;translate:0 60px;transition:opacity .8s,translate 1s cubic-bezier(.16,1,.3,1)}.motion .part .show{transition-delay:.12s}.motion .part.in>*{opacity:1;translate:0 0}
+.motion .part .scr{rotate:x 24deg;transition:rotate 1.2s cubic-bezier(.16,1,.3,1) .1s}.motion .part.in .scr{rotate:x 0deg}
+.fin{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(72px,12vh,130px)}
+.blank{aspect-ratio:1.6;border-radius:28px;background:linear-gradient(150deg,color-mix(in srgb,var(--c),#fff 13%),var(--c) 60%);margin-top:50px}
+
+/* чат */
+.chat{height:270vh;position:relative;z-index:2;pointer-events:none}
+.chat .stage{color:var(--ink);clip-path:circle(0px)}
+#dust{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;display:none}
+#lens{position:fixed;inset:0;z-index:2;pointer-events:none;display:none;background:radial-gradient(90% 70% at 82% 8%,#2e2e2e,transparent 70%),radial-gradient(80% 80% at 8% 96%,#292929,transparent 70%),radial-gradient(60% 50% at 40% 40%,#1d1d1d,transparent),#131313}
+.motionless .chat .stage{background:radial-gradient(90% 70% at 82% 8%,#2e2e2e,transparent 70%),radial-gradient(80% 80% at 8% 96%,#292929,transparent 70%),radial-gradient(60% 50% at 40% 40%,#1d1d1d,transparent),#131313;clip-path:none}
+.motionless .chat .stage{clip-path:none}
+.cols{position:relative;height:100%;max-width:1160px;margin:auto;padding:76px 24px 30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);grid-template-rows:minmax(0,1fr);gap:56px;align-items:center}
+.cols h2{font-size:clamp(34px,4.5vw,64px)}
+.cols header p{margin-top:14px;max-width:34ch;color:var(--dim)}.cols header .slog{margin-top:18px;font-size:clamp(21px,2.1vw,30px);line-height:1.2;font-weight:600;letter-spacing:-.02em;color:#fff}
+.phone{height:100%;min-height:0;max-height:800px;display:flex;flex-direction:column;gap:12px}
+#log{flex:1;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;gap:8px;padding:12px 10px 10px;-webkit-mask:linear-gradient(transparent,#000 26px);mask:linear-gradient(transparent,#000 26px)}
+#log::-webkit-scrollbar{display:none}
+#log>:first-child{margin-top:auto}
+.msg{position:relative;max-width:84%;flex:none;align-self:flex-start;background:#292929;border-radius:20px 20px 20px 6px;padding:10px 15px 11px;text-align:left;cursor:pointer;transform-origin:0 100%;-webkit-user-select:none;user-select:none;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:#f0f0f0;color:#0d0d0d;border-radius:20px 20px 6px 20px;transform-origin:100% 100%}
+.msg.photo{padding:5px;width:min(290px,84%,30vh)}.photo>span{display:block;aspect-ratio:1.6;border-radius:16px;overflow:hidden;background:#111}.photo img{display:block;width:100%;height:100%;object-fit:cover;filter:blur(9px) brightness(1.25);transform:scale(1.12)}.photo .got{margin:7px 0 3px 5px}.photo br{display:none}
+.later{flex:none;align-self:center;margin:6px 0;padding:5px 14px;border-radius:15px;background:rgba(255,255,255,.12);font-size:14px;font-weight:500}
+.motion .pop{animation:pop .55s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{opacity:0;scale:.5;translate:0 24px}}
+.dots{display:flex;gap:5px;padding:16px}
+.dots s{width:8px;height:8px;border-radius:50%;background:#8c8c8c;animation:dot 1s infinite}
+.dots s:nth-child(2){animation-delay:.14s}.dots s:nth-child(3){animation-delay:.28s}
+@keyframes dot{30%{translate:0 -6px;background:#fff}60%{translate:0 0}}
+.got{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:14px;background:rgba(255,255,255,.18);color:#fff;margin-top:7px}
+.me .got{background:#161616}
+.got svg,.pick svg,.fly svg{width:20px;height:20px;fill:currentColor}
+.pick{position:absolute;z-index:9;display:flex;gap:2px;padding:4px;border-radius:26px;color:#fff;animation:pop .4s cubic-bezier(.2,1.5,.4,1)}
+.pick button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;transition:scale .4s cubic-bezier(.2,2,.4,1)}
+.pick button:hover{scale:1.35}.pick svg{width:26px;height:26px}
+.fly{position:fixed;z-index:50;pointer-events:none;color:#fff;left:0;top:0}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.chips button{flex:none;min-height:44px;padding:0 13px;border-radius:22px;font-size:14px;font-weight:500}
+form{display:flex;gap:8px;border-radius:29px;padding:6px}
+form input{flex:1;height:46px;border:0;background:none;outline:0;padding:0 16px;font-size:16px}
+form input::placeholder{color:#b0b0b0}
+form input:focus-visible{outline:0}form:focus-within{outline:2px solid #fff}
+form button{width:46px;height:46px;flex:none;border-radius:50%;background:#fff;color:#0d0d0d;display:grid;place-items:center;transition:scale .4s cubic-bezier(.2,2,.4,1)}
+form button:active{scale:.8}form button svg{width:21px;height:21px;fill:currentColor}
+.chat .glass{background:rgba(18,18,18,.72);-webkit-backdrop-filter:none;backdrop-filter:none}
+.open-tg{display:inline-flex;align-items:center;min-height:44px;margin-top:9px;padding:0 18px;border-radius:22px;background:#fff;color:#0d0d0d;font-weight:600}
+
+/* острів */
+#isle{position:fixed;z-index:30;left:50%;top:max(12px,env(safe-area-inset-top));translate:-50% 0;width:300px;height:50px;border-radius:25px;overflow:hidden;transform-origin:50% 0;color:#fff;background:rgba(8,8,8,.95);
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.34),inset 0 -1px 1px rgba(255,255,255,.12),0 16px 44px rgba(0,0,0,.4)}
+#isle>*{position:absolute;left:50%;top:0;translate:-50% 0;display:flex;align-items:center;opacity:0;filter:blur(10px);scale:.86;visibility:hidden;transition:opacity .22s,filter .3s,scale .5s cubic-bezier(.2,1.4,.4,1),visibility 0s .25s}
+#isle[data-s=mini] .mini,#isle[data-s=menu] .menu,#isle[data-s=note] .note{opacity:1;filter:none;scale:1;visibility:visible;transition-delay:.09s,.09s,.05s,0s}
+#isle svg{fill:currentColor}
+.ava{position:relative;flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.16)}.ava svg{width:23px}.ava img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+#isle{transition:background .35s}
+#isle[data-s=menu]{background:rgba(12,12,12,.78);-webkit-backdrop-filter:blur(28px);backdrop-filter:blur(28px)}
+.mini{height:50px;padding:0 12px 0 7px;gap:11px;white-space:nowrap;font-weight:600;font-size:15px;letter-spacing:-.01em;cursor:pointer}
+.mini .ava::after{content:"";position:absolute;right:-2px;bottom:-2px;width:12px;height:12px;border-radius:50%;background:#5fd068;border:2px solid #0a0a0a}
+.mini time{display:flex;gap:6px;padding-left:12px;border-left:1px solid rgba(255,255,255,.2);font:500 14px/20px ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:0}.mini time i{font-style:normal;color:#8d8d8d}
+.motion .mini time u{text-decoration:none;animation:tick 2s steps(1) infinite}.mini time u{text-decoration:none}@keyframes tick{50%{opacity:.25}}
+.keys{display:flex;gap:4px;margin-left:6px}.keys kbd{min-width:24px;height:24px;padding:0 6px;border-radius:7px;display:grid;place-items:center;background:#2b2b2b;color:#d6d6d6;font:600 12px/1 -apple-system,"Segoe UI",Arial,sans-serif}
+@media(hover:none),(max-width:520px){.keys{display:none}#isle .mini{padding-right:17px}}@media(max-width:380px){.mini time i{display:none}}
+@media(max-width:860px){
+ #isle{top:max(11px,env(safe-area-inset-top));background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.09),0 8px 24px rgba(0,0,0,.35)}
+ #isle .mini{height:37px;padding:0 13px 0 6px;gap:9px;font-size:13.5px}.mini .ava{width:25px;height:25px}.mini .ava svg{width:16px}.mini .ava::after{width:9px;height:9px;right:-2px;bottom:-1px}
+ #isle .mini time{padding-left:0;border:0;font-size:13.5px}.mini time i{display:none}
+ #isle.tiny .mini{width:126px;justify-content:space-between}#isle.tiny .mini>.say{display:none}.motion #isle .mini>.say{animation:say .5s both}@keyframes say{from{opacity:0;filter:blur(6px)}}
+ #isle .note{height:44px;gap:9px;padding:0 17px 0 14px;font-size:14px}.note>svg{width:18px;height:18px}
+}
+#isle .menu{width:min(372px,calc(100vw - 24px));max-height:calc(100svh - 24px);overflow-y:auto;scrollbar-width:none;flex-direction:column;align-items:stretch;padding:12px}
+.who{display:flex;align-items:center;gap:13px;padding:4px 4px 14px}.who .ava{width:46px;height:46px}.who .ava svg{width:30px}.who div{flex:1}.who b{display:block;font-weight:600;font-size:17px;line-height:1.25}.who small{display:block;font-size:14px;line-height:1.3;color:#9b9b9b}
+.who button{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#262626;transition:background .3s}.who button:hover{background:#3a3a3a}#isle .who button svg{width:16px;height:16px;fill:none;stroke:#e6e6e6;stroke-width:2.6;stroke-linecap:round}
+.menu>a:not(.cta){display:flex;align-items:center;gap:15px;height:52px;padding:0 8px;border-top:1px solid rgba(255,255,255,.13);font-size:19px;font-weight:600;letter-spacing:-.02em;transition:padding .5s cubic-bezier(.2,1.6,.4,1)}
+.menu>a i{font:400 13px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:0;color:#8a8a8a}.menu>a:not(.cta):hover{padding-left:16px}
+.menu>a[aria-current]::after{content:"";margin-left:auto;width:7px;height:7px;border-radius:50%;background:#fff}
+.lrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0 10px 8px;border-top:1px solid rgba(255,255,255,.13);color:#a5a5a5;font-size:15px}
+.langs{position:relative;display:flex;border-radius:22px;background:rgba(255,255,255,.09)}
+.langs button{position:relative;width:52px;height:44px;font:600 13px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:#b0b0b0;transition:color .3s}.langs button[aria-pressed=true]{color:#0a0a0a}
+.langs::before{content:"";position:absolute;left:3px;top:3px;width:46px;height:38px;border-radius:19px;background:#fff;translate:calc(var(--l,0)*52px) 0;transition:translate .5s cubic-bezier(.2,1.35,.35,1)}
+.menu .cta{flex:none;display:flex;align-items:center;justify-content:center;gap:9px;height:54px;border-radius:27px;background:#fff;color:#090909;font-size:17px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;transition:background .3s}.menu .cta:hover{background:#e3e3e3}.wr{display:flex;gap:8px}.menu .wr .cta{flex:1 1 0;min-width:0}.menu .cta svg{width:20px;height:20px}
+.note{height:60px;gap:12px;padding:0 20px;font-size:15px;font-weight:500;white-space:nowrap}.note>svg{width:22px;height:22px;color:#fff}
+/* футер */
+.end{min-height:100svh;margin-top:-100vh;margin-top:-100svh;position:relative;z-index:1;display:flex;flex-direction:column;overflow:clip;padding:96px max(20px,calc((100vw - 1240px)/2)) 0}
+.end h2{font-size:clamp(46px,9vw,140px);position:relative;z-index:2}
+.end .lead{position:relative;z-index:2;margin-top:16px;color:#cdcdcd;font-size:18px;max-width:46ch}
+.contacts{position:relative;z-index:2;display:grid;gap:10px;margin-top:30px;max-width:760px}
+.contact{display:flex;align-items:center;gap:8px;padding:8px;border-radius:32px;background:rgba(20,20,20,.8);box-shadow:inset 0 1px 1px rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.08),0 20px 50px rgba(0,0,0,.4)}
+.contact>a{flex:1;display:flex;align-items:center;gap:16px;min-height:64px;padding-right:12px;border-radius:26px}
+.contact i{flex:none;width:64px;height:64px;border-radius:26px;display:grid;place-items:center;background:#fff;color:#0c0c0c}.contact i svg{width:30px;height:30px;fill:currentColor}
+.contact small{display:block;font-size:14px;color:var(--dim);line-height:1.3}.contact b{display:block;font-weight:600;font-size:clamp(18px,2.2vw,26px);line-height:1.2;letter-spacing:-.01em;overflow-wrap:anywhere}
+.contact button{flex:none;height:64px;padding:0 24px;border-radius:26px;background:rgba(255,255,255,.12);font-weight:600;font-size:16px;transition:background .3s,scale .4s cubic-bezier(.2,1.8,.4,1)}.contact button:hover{background:rgba(255,255,255,.22)}.contact button:active{scale:.93}
+.contact>a:hover b{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.contact button svg{display:none;width:24px;height:24px;margin:auto;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round}
+.pit{flex:1;min-height:210px;position:static}
+.base{position:relative;z-index:3;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;min-height:72px;margin-inline:calc(50% - 50vw);padding:8px max(20px,calc((100vw - 1240px)/2));background:#080808;border-top:1px solid rgba(255,255,255,.14);font-size:16px}
+.base nav{display:flex;flex-wrap:wrap;gap:0 24px}.base a{line-height:44px;color:#d8d8d8}.base a:hover{color:#fff}
+.toy{position:absolute;z-index:1;left:0;top:0;display:flex;align-items:center;height:72px;padding:0 30px;border-radius:36px;font-size:25px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;will-change:transform;background:linear-gradient(#fff,#bababa);color:#0c0c0c;box-shadow:inset 0 2px 2px #fff,inset 0 -8px 14px rgba(70,70,70,.35),0 14px 28px rgba(0,0,0,.4)}
+.toy:active{cursor:grabbing}.toy svg{width:44px;height:44px;fill:currentColor}
+.toy.o{width:92px;height:92px;border-radius:50%;padding:0;justify-content:center}
+.toy.d{background:linear-gradient(#3e3e3e,#0d0d0d);color:#fff;box-shadow:inset 0 1px 2px rgba(255,255,255,.7),inset 0 -8px 14px rgba(0,0,0,.5),0 14px 28px rgba(0,0,0,.4)}
+.toy.t{background:linear-gradient(#7a7a7a,#3b3b3b);color:#fff}
+.toy.sq{width:84px;height:84px;border-radius:26px;padding:0}
+.flat2 .pit{display:flex;flex-wrap:wrap;gap:12px;align-content:end;padding:40px 0 20px}.flat2 .toy{position:static}
+/* курсор */
+.hero p,.cap,.end .lead{text-shadow:0 0 5px #050505,0 0 5px #050505,0 0 9px #050505}
+#cur{position:fixed;z-index:70;left:0;top:0;width:0;height:0;pointer-events:none}
+#cur b{position:absolute;translate:-50% -50%;display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.94);color:#090909;font-size:15px;font-weight:600;scale:0;transition:scale .5s cubic-bezier(.2,1.5,.4,1)}
+#cur.on b{scale:1}
+.cols,.toy{will-change:transform}
+/* шапка чату */
+.bar{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:26px}
+.bar>span{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.2)}.bar span svg{width:29px}
+.bar b{display:block;font-weight:600;line-height:1.2}.bar small{font-size:14px;color:var(--dim)}
+
+@media(max-width:860px){
+ .show{grid-template-columns:minmax(0,1fr);justify-items:center}.scr.d{display:none}.scr.m{width:min(78vw,calc(76svh*.4621))}
+ .lead-v{aspect-ratio:.6;border-radius:24px}
+ .part h3,.part p{padding-right:58px}
+ .arr{display:none}.works{--cw:min(82vw,calc((100svh - 290px)*.6));padding:84px 0 10vh}.cover{aspect-ratio:.6}.track{gap:14px;padding-block:28px}.cover,.wcard{border-radius:24px}.cap u{padding:0 16px}
+ .end{padding-top:76px}.contact b{font-size:17px;white-space:nowrap}.contact button{padding:0;width:56px;font-size:0}.contact button svg{display:block}.contact>a{gap:12px}.contact i,.contact>a,.contact button{height:56px;min-height:56px}.contact i{width:56px}
+ .base{padding-block:10px}.base nav{gap:0 18px}
+ .toy{height:48px;padding:0 18px;font-size:17px;border-radius:24px}.toy svg{width:28px;height:28px}.toy.o{width:58px;height:58px}.toy.sq{width:54px;height:54px;border-radius:18px}
+ .cols{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:10px;padding:66px 14px 16px;max-width:560px}
+ .cols h2{display:none}
+ .cols header p{display:none}.cols header .slog{display:block;margin:4px 0 0;max-width:none;font-size:20px;text-align:center}.phone{max-height:none}
+ .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:2px 14px}.chips button{flex:none}
+ .btn{padding:0 22px}
+}
+.motionless .works,.flat .works{margin-top:0}.flat .hero{height:100vh;height:100svh}.motionless .hero{height:auto}.motionless .hs{position:relative}
+.motionless .chat{height:auto;margin-top:0}.motionless .end{margin-top:0}
+@media(max-width:430px){.cap b{font-size:clamp(13px,3.9vw,18px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas><canvas id="gl" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs">
+ <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#aeaeae"/></linearGradient>
+</defs></svg>
+
+<main>
+ <section class="hero" id="start"><div class="hs">
+  <div class="slot" role="img" aria-label="Логотип: корона з літерою T"></div>
+  <div class="ht">
+  <h1 aria-label="Дизайн, який рухається">Дизайн, який рухається</h1>
+  <p class="in" style="--d:1.05s">Портфоліо дизайнера: моушн, інтерфейси та айдентика.</p>
+  <div class="row in" style="--d:1.2s">
+   <a class="btn solid tg"><svg viewBox="0 0 24 24"><path d="M21.6 3.2 2.7 10.6c-1 .4-1 1.8.1 2.1l4.7 1.5 1.8 5.6c.3.9 1.4 1.1 2 .4l2.6-2.7 4.8 3.5c.8.6 1.9.1 2.1-.8L23.500 4.700c.2-1.100-.8-1.900-1.900-1.500ZM9.700 14.500l8.600-7.300-7 8.500-.3 2.800-1.300-4Z"/></svg>Написати мені</a>
+   <a class="btn glass" href="#works">Дивитись роботи</a>
+  </div></div>
+ </div></section>
+
+ <section class="works" id="works">
+  <div class="hd"><h2>Роботи</h2><div class="arr"><button class="glass" id="prev" type="button" aria-label="Попередня"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button class="glass" id="next" type="button" aria-label="Наступна"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div></div>
+  <div class="track"></div>
+ </section>
+
+ <section class="videos" id="videos">
+  <div class="hd"><h2>Відеопрезентації</h2></div>
+  <div class="vtrack"></div>
+ </section>
+
+ <div id="lens" aria-hidden="true"></div>
+ <canvas id="dust" aria-hidden="true"></canvas>
+ <section class="chat" id="chat"><div class="stage">
+  <div class="cols">
+   <header><h2>Поговоримо?</h2><p class="slog">Роблю швидко та якісно</p><p>Натисни на повідомлення, щоб поставити реакцію. Або напиши своє, і воно відкриється в Telegram.</p></header>
+   <div class="phone">
+    <div class="bar glass"><span></span><div><b data-raw></b><small id="state"></small></div></div>
+    <div id="log" aria-live="polite"></div>
+    <div class="chips"></div>
+    <form class="glass"><input id="draft" autocomplete="off" placeholder="Повідомлення" aria-label="Повідомлення"><button aria-label="Надіслати"><svg viewBox="0 0 24 24"><path d="M3.400 20.400 21.500 12.900a1 1 0 0 0 0-1.800L3.400 3.600a.7.7 0 0 0-1 .8L4.500 10.500 14 12l-9.500 1.500-2.100 6.100a.7.7 0 0 0 1 .8Z"/></svg></button></form>
+   </div>
+  </div>
+ </div></section>
+
+ <footer class="end" id="contact">
+  <h2>Напиши мені</h2><p class="lead">Розкажи про задачу двома реченнями, цього досить для початку.</p>
+  <div class="contacts"></div><div class="pit" aria-hidden="true"></div>
+  <div class="base"><nav aria-label="Навігація внизу"><a href="#works">Роботи</a><a href="#videos">Відео</a><a href="#chat">Чат</a></nav><a href="#start">Нагору</a></div>
+ </footer>
+</main>
+
+<header id="isle" data-s="full">
+ <div class="mini" role="button" tabindex="0" aria-expanded="false" aria-label="Відкрити меню"><span class="ava"></span><span class="say">Відкритий до роботи</span><time data-raw></time><span class="keys" data-raw aria-hidden="true"></span></div>
+ <nav class="menu" aria-label="Розділи"></nav>
+ <div class="note" role="status"></div>
+</header>
+
+<div id="cur" aria-hidden="true" data-raw><b></b></div>
+<dialog id="view" aria-label="Перегляд роботи"><button id="shut" type="button" aria-label="Закрити"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><article class="page"></article></dialog>
+<dialog id="reel" aria-label="Перегляд відео"><div class="dim"></div>
+ <div class="rtop"><div><b></b><small></small></div><button class="rb" id="rx" type="button" aria-label="Закрити"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <div class="rmid"><button class="rb" id="rprev" type="button" aria-label="Попередня"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><div class="rbox"><div class="rv"><video playsinline preload="auto"></video></div><canvas class="ghost" aria-hidden="true"></canvas></div><button class="rb" id="rnext" type="button" aria-label="Наступна"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
+ <div class="rbar"><button class="rb" id="rplay" type="button" aria-label="Грати або пауза"><svg viewBox="0 0 24 24"><path class="p1" d="M8 5v14l11-7z"/><path class="p2" d="M8 5v14M16 5v14"/></svg></button><input id="rseek" type="range" min="0" max="1000" value="0" aria-label="Момент відео"><time data-raw>0:00</time><button class="rb" id="rsound" type="button" aria-label="Звук" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5M21 9.500l-5 5"/></svg></button></div>
+</dialog>
+
+<script>
+/* ───────── НАЛАШТУВАННЯ: міняй тільки це ───────── */
+const TELEGRAM = 'FounderTemshchik';            // твій нік без @
+const NAME = 'TEMSHCHIK';                       // ім'я в шапці чату
+const AVATAR = '';                              // своє фото: назва файлу, наприклад 'works/me.jpg'; порожньо = корона
+const ZONE = 'Europe/Kyiv';                     // часовий пояс годинника в острові
+const WHATSAPP = '380639446707';                // номер із кодом країни, на екрані не показується; порожньо = кнопки немає
+const CONTACTS = [              // додаткові контакти, з'являться у футері
+  // { name: 'Пошта', text: 'me@mail.com', link: 'mailto:me@mail.com' },
+  // { name: 'Behance', text: 'behance.net/nick', link: 'https://behance.net/nick' },
+];
+const WORKS = [                 // cover і parts: назви файлів у папці works
+  { title: 'Nezeriya', kind: 'Сайт криптогаманця в Telegram', link: 'https://nezeriya-site.onrender.com', cover: 'half',
+    text: 'Сайт криптогаманця, який живе просто в Telegram. Тут не картинки, а робочі моделі: усе на відео можна натиснути й на самому сайті.',
+    parts: [
+      ['words', 'Слова, що літають', 'Назви сервісів кружляють сферою навколо заголовка, а курсор міняє її швидкість.'],
+      ['show', 'Картки', 'Колекція в гаманці перетворюється на віртуальні картки в телефоні.'],
+      ['wallet', 'Гаманець', 'Жива модель застосунку: вкладки, баланси, банківський рахунок.'],
+      ['futures', "Ф'ючерси", 'Демотермінал: зміна монети, графік і відкриття угоди Long.'],
+      ['nezi', 'NEZI', 'AI-агент із власним персонажем, який відповідає в чаті.'],
+      ['staking', 'Стейкінг', 'Лічильник доходу росте щосекунди.'],
+      ['coins', 'Монети', 'Металеві монети, що обертаються.'],
+      ['hero', 'Головна', 'Назва збирається з металевих кульок і розсипається під курсором.'],
+    ] },
+  { title: 'Робота 2' },
+  { title: 'Робота 3' },
+  { title: 'Робота 4' },
+  { title: 'Робота 5' },
+  { title: 'Робота 6' },
+];
+const VIDEOS = [                // works/<файл>.mp4 короткий фрагмент для картки, works/<файл>-full.mp4 увесь ролик зі звуком
+  { file: 'v-market', title: 'NEZEMARKET', kind: 'Прогнози в Nezeriya Wallet' },
+  { file: 'v-atm', title: 'Банкомат Nezeriya', kind: 'Поповнення гаманця готівкою' },
+  { file: 'v-charity', title: 'Благодійність', kind: 'Збори й донати в гаманці' },
+  { file: 'v-box', title: 'Подарунковий бокс', kind: 'Нагороди за досягнення' },
+];
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches, root=document.documentElement;
+root.classList.add(calm?'motionless':'motion');
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), lerp=(a,b,t)=>a+(b-a)*t, span=(v,a,b)=>clamp((v-a)/(b-a));
+const out3=t=>1-(1-t)**3, io=t=>t<.5?4*t*t*t:1-((-2*t+2)**3)/2;
+let W=innerWidth,H=innerHeight;
+history.scrollRestoration='manual';scrollTo(0,0); // завжди з самого верху: логотип збирається на очах
+
+const DICT={ // українська: [польська, російська, англійська]
+ "Сайт криптогаманця в Telegram":["Strona portfela kryptowalut w Telegramie", "Сайт криптокошелька в Telegram", "Website for a crypto wallet in Telegram"],
+ "Сайт криптогаманця, який живе просто в Telegram. Тут не картинки, а робочі моделі: усе на відео можна натиснути й на самому сайті.":["Strona portfela kryptowalut, który działa wprost w Telegramie. To nie obrazki, tylko działające modele: wszystko z wideo można kliknąć także na samej stronie.", "Сайт криптокошелька, который живёт прямо в Telegram. Здесь не картинки, а рабочие модели: всё, что на видео, можно нажать и на самом сайте.", "Website for a crypto wallet that lives right inside Telegram. These are working models, not pictures: everything in the videos can be clicked on the site itself."],
+ "Відеопрезентації":["Prezentacje wideo", "Видеопрезентации", "Video presentations"],
+ "Відео":["Wideo", "Видео", "Video"],
+ "Прогнози в Nezeriya Wallet":["Prognozy w Nezeriya Wallet", "Прогнозы в Nezeriya Wallet", "Predictions in Nezeriya Wallet"],
+ "Банкомат Nezeriya":["Bankomat Nezeriya", "Банкомат Nezeriya", "Nezeriya ATM"],
+ "Поповнення гаманця готівкою":["Wpłata gotówki do portfela", "Пополнение кошелька наличными", "Topping up the wallet with cash"],
+ "Благодійність":["Dobroczynność", "Благотворительность", "Charity"],
+ "Збори й донати в гаманці":["Zbiórki i datki w portfelu", "Сборы и донаты в кошельке", "Fundraisers and donations in the wallet"],
+ "Подарунковий бокс":["Pudełko z prezentem", "Подарочный бокс", "Gift box"],
+ "Нагороди за досягнення":["Nagrody za osiągnięcia", "Награды за достижения", "Rewards for achievements"],
+ "Перегляд відео":["Odtwarzacz wideo", "Просмотр видео", "Video player"],
+ "Грати або пауза":["Odtwórz lub wstrzymaj", "Играть или пауза", "Play or pause"],
+ "Звук":["Dźwięk", "Звук", "Sound"],
+ "Момент відео":["Pozycja wideo", "Момент видео", "Video position"],
+ "Детальніше":["Szczegóły", "Подробнее", "Details"],
+ "Наступна робота":["Następna praca", "Следующая работа", "Next work"],
+ "Місце для роботи":["Miejsce na pracę", "Место для работы", "Space for a work"],
+ "Ця робота з'явиться тут незабаром.":["Ta praca pojawi się tu wkrótce.", "Эта работа скоро появится здесь.", "This work will appear here soon."],
+ "Портфоліо дизайнера":["Portfolio projektanta", "Портфолио дизайнера", "Designer portfolio"],
+ "Логотип: корона з літерою T":["Logo: korona z literą T", "Логотип: корона с буквой T", "Logo: a crown with the letter T"],
+ "Дизайн, який рухається":["Design w ruchu", "Дизайн, который движется", "Design that moves"],
+ "Портфоліо дизайнера: моушн, інтерфейси та айдентика.":["Portfolio projektanta: motion, interfejsy i identyfikacja.", "Портфолио дизайнера: моушн, интерфейсы и айдентика.", "Designer portfolio: motion, interfaces and identity."],
+ "Написати мені":["Napisz do mnie", "Написать мне", "Message me"],
+ "Дивитись роботи":["Zobacz prace", "Смотреть работы", "See the work"],
+ "Відкрити сайт":["Otwórz stronę", "Открыть сайт", "Open the site"],
+ "Моушн":["Motion", "Моушн", "Motion"],
+ "Інтерфейси":["Interfejsy", "Интерфейсы", "Interfaces"],
+ "Айдентика":["Identyfikacja", "Айдентика", "Identity"],
+ "Поговоримо?":["Porozmawiamy?", "Поговорим?", "Shall we talk?"],
+ "Натисни на повідомлення, щоб поставити реакцію. Або напиши своє, і воно відкриється в Telegram.":["Kliknij wiadomość, żeby dodać reakcję. Albo napisz własną, a otworzy się w Telegramie.", "Нажми на сообщение, чтобы поставить реакцию. Или напиши своё, и оно откроется в Telegram.", "Tap a message to react to it. Or write your own and it will open in Telegram."],
+ "друкує…":["pisze…", "печатает…", "typing…"],
+ "Повідомлення":["Wiadomość", "Сообщение", "Message"],
+ "Надіслати":["Wyślij", "Отправить", "Send"],
+ "Напиши мені":["Napisz do mnie", "Напиши мне", "Write to me"],
+ "Розкажи про задачу двома реченнями, цього досить для початку.":["Opisz zadanie w dwóch zdaniach, na początek wystarczy.", "Расскажи о задаче в двух предложениях, для начала этого хватит.", "Describe the task in two sentences, that is enough to start."],
+ "Навігація внизу":["Nawigacja w stopce", "Навигация внизу", "Footer navigation"],
+ "Роботи":["Prace", "Работы", "Work"],
+ "Чат":["Czat", "Чат", "Chat"],
+ "Нагору":["Do góry", "Наверх", "Back to top"],
+ "Відкритий до роботи":["Otwarty na zlecenia", "Открыт к работе", "Open to work"],
+ "Дизайнер · моушн та інтерфейси":["Projektant · motion i interfejsy", "Дизайнер · моушн и интерфейсы", "Designer · motion and interfaces"],
+ "Написати":["Napisz", "Написать", "Message"],
+ "Відкрити меню":["Otwórz menu", "Открыть меню", "Open the menu"],
+ "Меню":["Menu", "Меню", "Menu"],
+ "Розділи":["Sekcje", "Разделы", "Sections"],
+ "Початок":["Start", "Начало", "Home"],
+ "Контакти":["Kontakt", "Контакты", "Contact"],
+ "Написати в WhatsApp":["Napisz na WhatsAppie", "Написать в WhatsApp", "Message on WhatsApp"],
+ "Написати в Telegram":["Napisz na Telegramie", "Написать в Telegram", "Message on Telegram"],
+ "Перегляд роботи":["Podgląd pracy", "Просмотр работы", "Work preview"],
+ "Попередня":["Poprzednia", "Предыдущая", "Previous"],
+ "Наступна":["Następna", "Следующая", "Next"],
+ "Закрити":["Zamknij", "Закрыть", "Close"],
+ "Відкрити":["Otwórz", "Открыть", "Open"],
+ "Робота":["Praca", "Работа", "Work"],
+ "Реакція":["Reakcja", "Реакция", "Reaction"],
+ "серце":["serce", "сердце", "heart"],
+ "вогонь":["ogień", "огонь", "fire"],
+ "палець угору":["kciuk w górę", "палец вверх", "thumbs up"],
+ "зірка":["gwiazda", "звезда", "star"],
+ "Привіт!":["Cześć!", "Привет!", "Hi!"],
+ "Роблю швидко та якісно":["Robię szybko i dobrze", "Делаю быстро и качественно", "Fast work, high quality"],
+ "Треба зробити сайт, зможете?":["Potrzebuję strony, da się zrobić?", "Нужно сделать сайт, сможете?", "I need a website, can you do it?"],
+ "Та без питань. Які строки?":["Jasne, bez problemu. Jaki termin?", "Да без вопросов. Какие сроки?", "Sure, no problem. What's the deadline?"],
+ "За тиждень":["Tydzień", "За неделю", "A week"],
+ "Мені вистачить 24 годин":["Wystarczą mi 24 godziny", "Мне хватит 24 часов", "24 hours is enough for me"],
+ "Через 5 годин":["5 godzin później", "Через 5 часов", "5 hours later"],
+ "Розмите фото сайту":["Rozmyte zdjęcie strony", "Размытое фото сайта", "Blurred photo of a website"],
+ "Аху*ть":["O ku*wa", "Аху*ть", "Holy sh*t"],
+ "Потрібен моушн":["Potrzebuję motion", "Нужен моушн", "I need motion"],
+ "Потрібен інтерфейс":["Potrzebuję interfejsu", "Нужен интерфейс", "I need an interface"],
+ "Потрібна айдентика":["Potrzebuję identyfikacji", "Нужна айдентика", "I need an identity"],
+ "Повідомлення готове":["Wiadomość gotowa", "Сообщение готово", "Message ready"],
+ "Текст готовий. Надішли його мені в Telegram:":["Tekst gotowy. Wyślij mi go na Telegramie:", "Текст готов. Отправь его мне в Telegram:", "Your text is ready. Send it to me on Telegram:"],
+ "Відкрити в Telegram":["Otwórz w Telegramie", "Открыть в Telegram", "Open in Telegram"],
+ "Тут відкриється Telegram, щойно додамо нік":["Tu otworzy się Telegram, gdy dodamy nick", "Здесь откроется Telegram, как только добавим ник", "Telegram will open here once a username is added"],
+ "Головна":["Główna", "Главная", "Home"],
+ "Назва збирається з металевих кульок і розсипається під курсором.":["Nazwa układa się z metalowych kulek i rozsypuje się pod kursorem.", "Название собирается из металлических шариков и рассыпается под курсором.", "The name assembles from metal beads and scatters under the cursor."],
+ "Слова, що літають":["Słowa w locie", "Летающие слова", "Flying words"],
+ "Назви сервісів кружляють сферою навколо заголовка, а курсор міняє її швидкість.":["Nazwy usług krążą w kuli wokół nagłówka, a kursor zmienia jej prędkość.", "Названия сервисов кружат сферой вокруг заголовка, а курсор меняет её скорость.", "Service names orbit the headline in a sphere, and the cursor changes its speed."],
+ "Гаманець":["Portfel", "Кошелёк", "Wallet"],
+ "Жива модель застосунку: вкладки, баланси, банківський рахунок.":["Żywy model aplikacji: zakładki, salda, konto bankowe.", "Живая модель приложения: вкладки, балансы, банковский счёт.", "A live model of the app: tabs, balances, bank account."],
+ "Ф'ючерси":["Kontrakty", "Фьючерсы", "Futures"],
+ "Демотермінал: зміна монети, графік і відкриття угоди Long.":["Terminal demo: zmiana monety, wykres i otwarcie pozycji Long.", "Демотерминал: смена монеты, график и открытие сделки Long.", "Demo terminal: switching coins, the chart and opening a Long trade."],
+ "AI-агент із власним персонажем, який відповідає в чаті.":["Agent AI z własną postacią, który odpowiada na czacie.", "AI-агент с собственным персонажем, который отвечает в чате.", "An AI agent with its own character that replies in chat."],
+ "Стейкінг":["Staking", "Стейкинг", "Staking"],
+ "Лічильник доходу росте щосекунди.":["Licznik zysku rośnie co sekundę.", "Счётчик дохода растёт каждую секунду.", "The earnings counter grows every second."],
+ "Монети":["Monety", "Монеты", "Coins"],
+ "Металеві монети, що обертаються.":["Obracające się metalowe monety.", "Вращающиеся металлические монеты.", "Spinning metal coins."],
+ "Картки":["Karty", "Карты", "Cards"],
+ "Колекція в гаманці перетворюється на віртуальні картки в телефоні.":["Kolekcja w portfelu zamienia się w wirtualne karty w telefonie.", "Коллекция в кошельке превращается в виртуальные карты в телефоне.", "The collection in the wallet turns into virtual cards in the phone."],
+ "Копіювати":["Kopiuj", "Копировать", "Copy"],
+ "Скопійовано":["Skopiowano", "Скопировано", "Copied"],
+ "Сайти":["Strony", "Сайты", "Websites"],
+ "Логотипи":["Logotypy", "Логотипы", "Logos"],
+ "Анімація":["Animacja", "Анимация", "Animation"],
+ "Прототипи":["Prototypy", "Прототипы", "Prototypes"],
+ "Мова":["Język", "Язык", "Language"]};
+const LANGS=[['uk','UA','Українська'],['pl','PL','Polski'],['ru','RU','Русский'],['en','EN','English']];
+let lang='uk';try{const q=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang');if(LANGS.some(l=>l[0]===q))lang=q}catch(e){}
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const t=s=>{ // ключ є сам український текст; складені підписи перекладаються частинами
+  const n=LANGS.findIndex(l=>l[0]===lang)-1;if(n<0)return s;if(own(DICT,s))return DICT[s][n];
+  let m=s.match(/^([^:]+): (.+)$/);if(m&&own(DICT,m[1])|| m&&own(DICT,m[2]))return t(m[1])+': '+t(m[2]);
+  m=s.match(/^(Робота|Копіювати) (.+)$/);return m?t(m[1])+' '+m[2]:s};
+const has=s=>own(DICT,s)||/^(Робота|Копіювати) /.test(s)||/^([^:]+): (.+)$/.test(s)&&s.split(': ').some(x=>own(DICT,x));
+const srcT=new WeakMap,srcA=new WeakMap,ATTR=['aria-label','placeholder','alt'];
+function tr(el){ // перекладає вузол і все всередині, пам'ятаючи оригінал
+  const w=document.createTreeWalker(el,4);let n;
+  while(n=w.nextNode()){if(n.parentNode.closest('script,style,.nick,.langs,[data-raw]'))continue;let k=srcT.get(n);if(k===undefined){k=n.data;if(!has(k.trim()))continue;srcT.set(n,k)}const c=k.trim();n.data=k.replace(c,()=>t(c))}
+  for(const e of [el,...el.querySelectorAll('[aria-label],[placeholder],[alt]')]){if(!e.getAttribute)continue;for(const a of ATTR){if(!e.hasAttribute(a))continue;let m=srcA.get(e);m||srcA.set(e,m={});if(!(a in m)){const v=e.getAttribute(a);if(!has(v))continue;m[a]=v}e.setAttribute(a,t(m[a]))}}
+  return el}
+const tt=t, put=(e,s)=>{e.textContent=s;tr(e)}, label=(e,s)=>{const m=srcA.get(e);if(m)delete m['aria-label'];e.setAttribute('aria-label',s);tr(e)};
+
+/* ── логотип: ліва половина, права дзеркальна ── */
+const P={
+ tee:'M720 48C665 130 585 178 468 182C500 225 496 270 476 320C510 342 530 370 543 410C556 370 578 345 611 320C598 285 592 262 599 236C607 202 652 198 652 256L652 655C652 710 640 735 607 758C660 790 700 825 720 876',
+ bowl:'M50 356C78 384 112 396 172 407C244 418 294 446 287 505C268 480 226 480 226 513C230 562 326 606 400 606C480 602 530 540 540 472C562 465 580 452 594 433L594 690C568 702 553 718 545 745C460 752 380 770 306 800C290 720 268 650 225 585C178 518 76 440 50 356Z',
+ flame:'M346 335C360 385 420 400 424 446C395 434 382 455 388 485C395 515 425 538 457 556C420 580 365 580 330 556C352 515 346 485 335 450C322 410 325 375 346 335Z',
+ base:'M317 836C390 805 465 785 543 780C575 815 615 850 657 884C550 885 450 905 352 944C345 905 332 870 317 836Z'};
+const half=`<path d="${P.tee}L722 876L722 48Z"/><path d="${P.bowl}"/><path d="${P.flame}"/><path d="${P.base}"/>`;
+const crown=(fill='currentColor')=>`<svg viewBox="0 0 1440 990" aria-hidden="true"><g fill="${fill}">${half}<g transform="matrix(-1 0 0 1 1440 0)">${half}</g></g></svg>`;
+$$('.slot').forEach(s=>s.innerHTML=crown('url(#metal)'));
+
+function pts(d,n=14){
+  const o=[];let p;
+  for(const [,c,a] of d.matchAll(/([MCL])([^MCLZ]*)/g)){
+    const v=a.trim().split(/[ ,]+/).map(Number);
+    if(c!=='C'){p=v;o.push(v);continue}
+    for(let i=1;i<=n;i++){const t=i/n,u=1-t,f=k=>u**3*p[k]+3*u*u*t*v[k]+3*u*t*t*v[2+k]+t**3*v[4+k];o.push([f(0),f(1)])}
+    p=[v[4],v[5]];
+  }
+  const a=o[0],z=o[o.length-1];
+  if(Math.hypot(a[0]-z[0],a[1]-z[1])<.5)o.pop();
+  return o;
+}
+const flip=a=>a.map(([x,y])=>[1440-x,y]);
+const tee=pts(P.tee);
+const PIECES=[...['base','bowl','flame'].flatMap(k=>[pts(P[k]),flip(pts(P[k]))]),[...tee,...flip(tee.slice(1,-1)).reverse()]];
+const inside=(x,y,p)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const [a,b]=p[i],[d,e]=p[j];if(b>y!==e>y&&x<(d-a)*(y-b)/(e-b)+a)c=!c}return c};
+
+/* ── 3D ── */
+let Q=1,slow=0,seen=0,warm=0,px=-999,py=-999,gl=null,asm=calm?1:0,intro=calm?1:0,hit=0,tx=0,ty=0,mx=0,my=0;
+const slots=$$('.slot');
+try{
+  const T=THREE,R=new T.WebGLRenderer({canvas:$('#gl'),alpha:true,antialias:true});
+  R.outputEncoding=T.sRGBEncoding;
+  const scene=new T.Scene(),cam=new T.PerspectiveCamera(32,1,10,9000),G=new T.Group();scene.add(G);
+  // студійне світло, намальоване на канвасі
+  const c=document.createElement('canvas');c.width=1024;c.height=512;const x=c.getContext('2d');
+  let g=x.createLinearGradient(0,0,0,512);[[0,'#fff'],[.3,'#cdcdcd'],[.47,'#929292'],[.53,'#3d3d3d'],[.7,'#161616'],[1,'#545454']].forEach(s=>g.addColorStop(...s));
+  x.fillStyle=g;x.fillRect(0,0,1024,512);
+  x.fillStyle='#050505';[[60,90],[330,70],[610,46],[900,50]].forEach(([a,w])=>x.fillRect(a,60,w,400));
+  x.fillStyle='#fff';[[190,60],[440,34],[560,36],[968,40]].forEach(([a,w])=>x.fillRect(a,30,w,430));
+  g=x.createLinearGradient(0,165,0,320);[[0,'#fff'],[.35,'#e7e7e7'],[.7,'#9a9a9a'],[1,'#626262']].forEach(q=>g.addColorStop(...q));x.fillStyle=g;x.fillRect(630,60,276,400);
+  const et=new T.CanvasTexture(c);et.mapping=T.EquirectangularReflectionMapping;et.encoding=T.sRGBEncoding;
+  const pm=new T.PMREMGenerator(R);scene.environment=pm.fromEquirectangular(et).texture;
+  const metal={color:0xf1f1f1,metalness:1,roughness:.17,envMapIntensity:1.15},melt={value:0},ptr={value:new T.Vector2(9e3,9e3)},heat={value:0},fly={value:0},time={value:0};
+  // поріг сплавлення: хвиля знизу вгору з дрібним шумом
+  const TH=`uniform float melt,heat;uniform vec2 ptr;
+    float dis(vec3 p){return heat*(1.-smoothstep(20.,230.,distance(p.xy,ptr)));}
+    float tqf(vec3 p){float n=fract(sin(dot(floor(p.xy/9.),vec2(12.9898,78.233)))*43758.5453);return min(melt-(p.y+450.)/900.*.72-n*.2,1.-dis(p)*1.35-n*.2);}`;
+  const sky={value:new T.Vector4()},link3=q=>Object.assign(q.uniforms,{melt,heat,ptr,fly,time,sky});
+  // sky: x,y зсув за курсором, z прокрутка. Кожна частинка має своє місце на небі
+  const PATH=`uniform vec4 sky;
+    float away(vec3 g,vec3 s){return pow(1.-clamp((fly-s.x*.26-(g.y+450.)/900.*.12)/.42,0.,1.),3.);}
+    vec2 star(vec2 h,vec3 s,out float rim){float d=.25+s.z*s.z;vec2 q=fract(h+vec2(sky.x*d+time*.0012*d,sky.z*d+sky.y*d));vec2 e=min(q,1.-q);rim=smoothstep(0.,.03,min(e.x,e.y));return q*2.1-1.05;}
+    vec2 trip(vec2 a,vec2 b,float z,vec3 s){vec2 v=b-a;return a+v*z+vec2(-v.y,v.x)*sin(z*3.1416)*(.18+s.y*.3);}`;
+  const mat=new T.MeshStandardMaterial(metal);
+  mat.onBeforeCompile=q=>{link3(q);
+    q.vertexShader='varying vec3 vP;\n'+q.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvP=position;');
+    q.fragmentShader='varying vec3 vP;'+TH+'\n'+q.fragmentShader.replace('void main() {','void main() {float tq=tqf(vP);if(tq<0.)discard;')
+      .replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=vec3(1.)*(1.-smoothstep(0.,.09,tq))*step(melt,1.009+heat);')};
+  const rim=[],solid=[];
+  PIECES.forEach(q=>{
+    const sh=new T.Shape(q.map(v=>new T.Vector2(v[0]-720,495-v[1])));
+    const geo=new T.ExtrudeGeometry(sh,{depth:46,bevelEnabled:true,bevelThickness:15,bevelSize:13,bevelOffset:-13,bevelSegments:3,curveSegments:1});
+    geo.translate(0,0,-23);const me=new T.Mesh(geo,mat);solid.push(me);G.add(me);
+    q.forEach((v,i)=>{const w=q[(i+1)%q.length];for(let k=0;k<6;k++){const t=Math.random();rim.push(lerp(v[0],w[0],t)-720,495-lerp(v[1],w[1],t),30)}})});
+  // хромовані частинки: сітка всередині контуру логотипа
+  const CELL=W<700?11:9,to=[],hm=[],sd=[];
+  for(let y=48;y<945;y+=CELL)for(let x=50;x<1391;x+=CELL)if(PIECES.some(q=>inside(x,y,q))){
+    to.push(x-720,495-y,(Math.random()-.5)*14);
+    hm.push(Math.random(),Math.random());
+    sd.push(Math.random(),Math.random(),Math.random())}
+  const bits=new T.InstancedBufferGeometry(),box=new T.BoxGeometry(CELL*.94,CELL*.94,44);
+  bits.index=box.index;bits.attributes.position=box.attributes.position;bits.attributes.normal=box.attributes.normal;
+  [['goal',to,3],['home',hm,2],['seed',sd,3]].forEach(([k,v,n])=>bits.setAttribute(k,new T.InstancedBufferAttribute(new Float32Array(v),n)));
+  bits.instanceCount=to.length/3;
+  et.mapping=T.EquirectangularReflectionMapping;const bm=new T.MeshBasicMaterial({color:0xffffff,envMap:et,reflectivity:1});
+  bm.onBeforeCompile=q=>{link3(q);
+    q.vertexShader='attribute vec3 goal,seed;attribute vec2 home;uniform float fly,time;'+TH+PATH+`
+      mat3 rot(vec3 a){vec3 s=sin(a),c=cos(a);return mat3(c.y*c.z,c.y*s.z,-s.y,s.x*s.y*c.z-c.x*s.z,s.x*s.y*s.z+c.x*c.z,s.x*c.y,c.x*s.y*c.z+s.x*s.z,c.x*s.y*s.z-s.x*c.z,c.x*c.y);}
+      `+q.vertexShader.replace('#include <beginnormal_vertex>',`
+      float z=away(goal,seed);
+      float dq=dis(goal);mat3 M=rot((seed-.5)*(16.*z+dq*9.+time*2.*min(z*4.,1.)));vec3 objectNormal=M*normal;`)
+      .replace('#include <begin_vertex>',`
+      vec3 c=goal+vec3(normalize(goal.xy-ptr+.01)*(30.+seed.x*90.),40.+seed.z*260.)*dq*dq;
+      float size=(1.-smoothstep(.12,.75,z))*(1.-smoothstep(0.,.07,tqf(goal)))*(1.+step(.86,seed.z)*3.*sin(min(z*1.4,1.)*3.1416));
+      vec3 transformed=M*(position*vec3(1.,1.,mix(1.,.3,min(z*5.,1.)))*size)+c;`)
+      .replace('#include <project_vertex>',`#include <project_vertex>
+      {vec4 o=projectionMatrix*modelViewMatrix*vec4(goal,1.);vec2 a=o.xy/o.w;float rm;gl_Position.xy+=(trip(a,star(home,seed,rm),z,seed)-a)*gl_Position.w;}`)};
+  const swarm=new T.Mesh(bits,bm);swarm.frustumCulled=false;G.add(swarm);
+  // зірки: ті самі частинки, коли логотип розлетівся
+  const sg=new T.BufferGeometry();sg.setAttribute('position',new T.BufferAttribute(new Float32Array(to),3));sg.setAttribute('home',new T.BufferAttribute(new Float32Array(hm),2));sg.setAttribute('seed',new T.BufferAttribute(new Float32Array(sd),3));
+  const sm=new T.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,blending:T.AdditiveBlending,uniforms:{fly,time,sky,px:{value:1},born:{value:0},keep:{value:1},rush:{value:0},orb:{value:new T.Vector3()}},
+   vertexShader:'attribute vec2 home;attribute vec3 seed;uniform float fly,time,px,born,rush,keep;varying float v,st;'+PATH+`
+    void main(){float z=away(position,seed),rm;vec4 o=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position=vec4(trip(o.xy/o.w,star(home,seed,rm),z,seed),0.,1.);
+    float b=pow(seed.y,6.),has=step(fract(seed.x*7.13+seed.z*3.7),keep);st=1.+rush*(.4+b*2.)*z;
+    v=born*smoothstep(.08,.6,z)*mix(1.,rm,z)*mix(.9,has*(.3+.7*b)*(.7+.3*sin(time*(.6+seed.x*2.2)+seed.z*60.)),z);
+    gl_PointSize=px*mix(2.2,1.15+b*3.4,z)*st;}`,
+   fragmentShader:`uniform vec3 orb;varying float v,st;void main(){if(orb.z>0.&&distance(gl_FragCoord.xy,orb.xy)<orb.z)discard;vec2 p=gl_PointCoord-.5;p.x*=st;float d=length(p);gl_FragColor=vec4(1.,1.,1.,v*(smoothstep(.5,.12,d)));}`});
+  const space=new T.Points(sg,sm);space.frustumCulled=false;G.add(space);
+  // пил
+  const n=rim.length/3,a0=new Float32Array(n*3),rn=new Float32Array(n);
+  for(let i=0;i<n;i++){const a=Math.random()*6.283,r=700+Math.random()*1700;a0.set([Math.cos(a)*r,Math.sin(a)*r,(Math.random()-.4)*1800],i*3);rn[i]=Math.random()}
+  const dg=new T.BufferGeometry();dg.setAttribute('position',new T.BufferAttribute(a0,3));dg.setAttribute('goal',new T.BufferAttribute(new Float32Array(rim),3));dg.setAttribute('rn',new T.BufferAttribute(rn,1));
+  const dm=new T.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,blending:T.AdditiveBlending,uniforms:{a:{value:0},t:{value:0},px:{value:1}},
+   vertexShader:`attribute vec3 goal;attribute float rn;uniform float a,t,px;varying float v;
+    void main(){float k=clamp(a*1.7-rn*.6,0.,1.);k=1.-pow(1.-k,3.);vec3 p=mix(position,goal,k);float s=(1.-k)*2.4;p.xy=mat2(cos(s),-sin(s),sin(s),cos(s))*p.xy;
+    p+=vec3(sin(t+rn*40.),cos(t*1.2+rn*70.),0.)*(1.-k)*30.;v=smoothstep(0.,.2,a)*(1.-smoothstep(.8,1.,a))*(.35+.65*rn);
+    vec4 q=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*q;gl_PointSize=px*(1.+rn*2.2);}`,
+   fragmentShader:`varying float v;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(1.,1.,1.,v*smoothstep(.5,.1,d));}`});
+  const dust=new T.Points(dg,dm);dust.frustumCulled=false;G.add(dust);
+  // відблиски на кінчиках, як у логотипі
+  const sc=document.createElement('canvas');sc.width=sc.height=128;const s=sc.getContext('2d');s.translate(64,64);
+  g=s.createRadialGradient(0,0,0,0,0,20);g.addColorStop(0,'#fff');g.addColorStop(1,'rgba(255,255,255,0)');s.fillStyle=g;s.fillRect(-64,-64,128,128);
+  s.rotate(Math.PI/4);for(let i=0;i<4;i++){s.rotate(Math.PI/2);g=s.createLinearGradient(0,0,62,0);g.addColorStop(0,'#fff');g.addColorStop(1,'rgba(255,255,255,0)');s.fillStyle=g;s.beginPath();s.moveTo(0,-2.4);s.lineTo(62,0);s.lineTo(0,2.4);s.fill()}
+  const st=new T.CanvasTexture(sc),stars=[[468,182],[972,182],[50,356],[1390,356],[317,836],[1123,836],[352,944],[1088,944]].map(([a,b],i)=>{
+    const z=new T.Sprite(new T.SpriteMaterial({map:st,transparent:true,depthTest:false,blending:T.AdditiveBlending}));z.position.set(a-720,495-b,40);z.userData.i=i;G.add(z);return z});
+  gl={size(){const pr=Math.min(devicePixelRatio,1.5,Math.sqrt(3e6/(W*H)))*Q;R.setPixelRatio(pr);R.setSize(W,H,false);cam.aspect=W/H;cam.position.z=H/2/Math.tan(16*Math.PI/180);cam.updateProjectionMatrix();sm.uniforms.keep.value=clamp(W*H/430/(to.length/3),.06,1);dm.uniforms.px.value=sm.uniforms.px.value=pr*1.4},
+   on:true,
+   draw(t,orb){
+    const q=geo.slot,r={left:q.x,top:q.y+Math.min(0,geo.pin-scrollY),width:q.w,height:q.h};
+    if(orb>=Math.hypot(W/2,H*.56)){if(this.on){R.clear();this.on=false}return}
+    this.on=true;
+    const k=r.width/1440;
+    G.scale.setScalar(k*(1+hit*.05));G.position.set(r.left+r.width/2-W/2,H/2-r.top-r.height/2,0);
+    G.rotation.set(-ty*.22+Math.sin(t*.7)*.03+hit*.12*Math.sin(t*50),tx*.42+Math.sin(t*.5)*.1,0);
+    const o=R.getPixelRatio(),logo=asm>.004;sm.uniforms.orb.value.set(W/2*o,H*.44*o,orb*o);sm.uniforms.born.value=clamp(calm?0:t/.9);sm.uniforms.rush.value=Math.min(9,Math.abs(vel)*2.6);
+    sky.value.set(-tx*.025,-ty*.025,-scrollY/H*.09,0);G.children.forEach(e=>e.visible=logo);space.visible=asm<.999;
+    fly.value=clamp(asm/.96);melt.value=span(asm,.74,1)*1.01;time.value=t;heat.value=calm?0:warm*span(asm,.9,1);swarm.visible=asm>.036&&(asm<.999||heat.value>.02);if(melt.value<=0)solid.forEach(e=>e.visible=false);
+    ptr.value.set((px-r.left-r.width/2)/k,-(py-r.top-r.height/2)/k);
+    dm.uniforms.a.value=asm;dm.uniforms.t.value=t;
+    stars.forEach(z=>{const i=z.userData.i,o=span(asm,.95,1)*(.45+.55*Math.sin(t*1.7+i*2.1)**2)+hit;z.material.opacity=clamp(o);z.scale.setScalar(110+140*o)});
+    R.render(scene,cam)}};
+  gl.size();
+}catch(e){console.warn(e);root.classList.add('flat');$('#gl').remove()}
+
+/* ── фон: рідкий метал ── */
+let bg=null;const tint=[.2,.2,.2],tintTo=[.2,.2,.2],rip={x:0,y:0,a:9};
+const ripple=(x,y)=>{rip.x=x;rip.y=y;rip.a=0};
+
+try{
+  const c=$('#bg'),g=c.getContext('webgl',{alpha:false,antialias:false});if(!g)throw 0;
+  const sh=(t,q)=>{const o=g.createShader(t);g.shaderSource(o,q);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))throw g.getShaderInfoLog(o);g.attachShader(pr,o)},pr=g.createProgram();
+  sh(g.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}');
+  sh(g.FRAGMENT_SHADER,`precision highp float;uniform vec2 res,mouse;uniform vec3 orb,rip,tint;uniform float t,sc,mood,warm,logo;
+  float hgt(vec2 p){for(float i=1.;i<6.;i++){p.x+=.62/i*sin(i*1.55*p.y+t*.5+i*1.7);p.y+=.55/i*cos(i*1.35*p.x+t*.38+i*.6);}return .5+.5*sin(p.x*1.25+p.y*1.6);}
+  void main(){vec2 f=gl_FragCoord.xy,u=(f-.5*res)/res.y,m=(mouse-.5*res)/res.y;float d=orb.z>1.?distance(f,orb.xy)-orb.z:1e4;vec2 pull=normalize(f-orb.xy+.01);
+   float in_=smoothstep(1.5,-1.5,d),edge=exp(-abs(d)/(res.y*.05));
+   float rd=distance(f,rip.xy)/res.y,ring=exp(-pow((rd-rip.z*.95)*8.,2.))*exp(-rip.z*1.9);
+   vec2 p=u*1.55+vec2(0.,-sc);p+=pull*edge*.5+normalize(f-rip.xy+.01)*ring*.55;
+   vec2 q=u-m;float md=dot(q,q);p-=q*exp(-md*9.)*(.5+warm*.9);
+   float e=.012,h=hgt(p),hx=hgt(p+vec2(e,0.)),hy=hgt(p+vec2(0.,e));
+   vec3 n=normalize(vec3((h-hx)/e,(h-hy)/e,1.25));
+   float s1=pow(max(dot(n,normalize(vec3(-.55,.65,.55))),0.),9.),s2=pow(max(dot(n,normalize(vec3(.8,-.3,.45))),0.),6.),s3=pow(max(dot(n,normalize(vec3(.1,-.9,.35))),0.),12.);
+   float v=mix(.3,1.,smoothstep(.12,.95,length(u*vec2(.85,1.))));
+   vec3 ice=tint*(1.+mood*.5);
+   vec3 dark=vec3(.012)+(vec3(.66)*s1*.5+ice*s2*.6+vec3(.46)*s3*.32+vec3(.055)*h)*v*mix(.5,1.,logo);
+   dark+=(ice+.25)*ring*.55;dark+=vec3(.32)*exp(-md*14.)*(.10+warm*.12);
+   vec3 lite=mix(vec3(.055),vec3(.125),h)+s1*.10+s2*.05;
+   vec3 col=mix(dark,lite,in_)+vec3(.92)*edge*edge*.55*(1.-in_*.5);
+   col+=(fract(sin(dot(f,vec2(12.99,78.23)))*43758.5)-.5)*.014;gl_FragColor=vec4(col,1.);}`);
+  g.linkProgram(pr);g.useProgram(pr);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.bindAttribLocation(pr,0,'a');g.linkProgram(pr);g.useProgram(pr);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);
+  const U=n=>g.getUniformLocation(pr,n),L={res:U('res'),mouse:U('mouse'),orb:U('orb'),t:U('t'),sc:U('sc'),mood:U('mood'),rip:U('rip'),tint:U('tint'),warm:U('warm'),logo:U('logo')};let q=1,ax=0,ay=0;
+  bg={size(){q=(W<700?.55:.44)*Q;c.width=W*q;c.height=H*q;g.viewport(0,0,c.width,c.height)},
+   draw(t,rad,mood){for(let i=0;i<3;i++)tint[i]+=(tintTo[i]-tint[i])*.05;g.uniform3f(L.tint,...tint);g.uniform3f(L.rip,rip.x*q,(H-rip.y)*q,rip.a);
+    ax+=((px<0?W/2:px)-ax)*.07;ay+=((py<0?H*.4:py)-ay)*.07;
+    g.uniform2f(L.res,c.width,c.height);g.uniform2f(L.mouse,ax*q,(H-ay)*q);g.uniform3f(L.orb,W/2*q,H*.44*q,rad*q);g.uniform1f(L.t,t);g.uniform1f(L.sc,scrollY*.00042);g.uniform1f(L.mood,mood);g.uniform1f(L.warm,warm);g.uniform1f(L.logo,calm?1:asm);g.drawArrays(g.TRIANGLES,0,3)}};
+  bg.size();
+}catch(e){console.warn(e);root.classList.add('nogl');$('#bg').remove()}
+
+/* ── заголовок: літери загострюються біля курсора ── */
+const h1=$('h1');let li=0,letters=[];
+function title(again){const x=t('Дизайн, який рухається');li=0;h1.setAttribute('aria-label',x);h1.style.setProperty('--t0',again?'0s':'.7s');
+h1.innerHTML=x.split(' ').map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<span style="--i:${li++}">${c}</span>`).join('')}</span>`).join(' ');
+letters=$$('.w span',h1).map(e=>({e,v:0}))}
+title();
+addEventListener('pointermove',e=>{warm=Math.min(1,warm+.09);px=e.clientX;py=e.clientY;mx=px/W*2-1;my=1-py/H*2},{passive:true});
+function wave(){
+  if(calm||scrollY>H*.3)return;
+  for(const l of letters){const d=Math.hypot(l.x-px,l.y-py),g=clamp(1-d/220);
+    if(Math.abs(g-l.v)<.004)continue;l.v+=(g-l.v)*.14;l.e.style.transform=`translateY(${-l.v*14}px) scale(${1+l.v*.08},${1+l.v*.16})`}
+}
+
+/* ── роботи: галерея ── */
+const greys=['#5e5e5e','#4a4a4a','#6f6f6f','#404040','#7e7e7e','#555555'],rnd=i=>{const s=Math.sin(i*127.1)*43758.5453;return s-Math.floor(s)};
+function clip(f,eager){const v=document.createElement('video');Object.assign(v,{muted:true,loop:true,playsInline:true,preload:eager?'auto':'none',poster:`works/${f}.jpg`,src:`works/${f}.mp4`});v.setAttribute('muted','');v.setAttribute('playsinline','');if(calm)v.controls=true;return v}
+const track=$('.track'),cardsW=WORKS.map((w,i)=>{
+  const e=document.createElement('button');e.type='button';e.className='wcard';
+  e.innerHTML=`<span><span class="cover" style="--c:${greys[i%6]}"></span><span class="cap"><span><b></b><small></small></span><u>Детальніше</u></span></span>`;
+  $('b',e).textContent=w.title;$('small',e).textContent=w.kind||'Місце для роботи';
+  const c=$('.cover',e);if(w.cover){const v=clip(w.cover+(W<=860?'-m':''),i===0);v.controls=false;v.style.objectPosition='50% 25%';c.append(v)}
+  e.setAttribute('aria-label','Відкрити: '+w.title);
+  e.onpointermove=v=>{const q=c.getBoundingClientRect();c.style.setProperty('--gx',v.clientX-q.left+'px');c.style.setProperty('--gy',v.clientY-q.top+'px')};e.onpointerleave=()=>{c.style.removeProperty('--gx');c.style.removeProperty('--gy')};
+  e.onclick=()=>{if(moved>6)return;const k=at();k===i?show(i):slide(i)};
+  track.append(e);return{e,in:e.firstChild,c,x:0,w:1}});
+let moved=0,grab=null;
+const at=()=>{const m=track.scrollLeft+track.clientWidth/2;let b=0;cardsW.forEach((q,i)=>{if(Math.abs(q.x+q.w/2-m)<Math.abs(cardsW[b].x+cardsW[b].w/2-m))b=i});return b};
+const slide=i=>{const q=cardsW[clamp(i,0,cardsW.length-1)];track.scrollTo({left:q.x+q.w/2-track.clientWidth/2,behavior:calm?'auto':'smooth'})};
+$('#prev').onclick=()=>slide(at()-1);$('#next').onclick=()=>slide(at()+1);
+// мишкою галерею можна тягнути, на телефоні працює звичайний свайп
+track.addEventListener('pointerdown',e=>{moved=0;if(e.pointerType!=='mouse'||e.button)return;grab={x:e.clientX,s:track.scrollLeft,v:0,l:e.clientX}});
+addEventListener('pointermove',e=>{if(!grab)return;const d=e.clientX-grab.x;moved=Math.max(moved,Math.abs(d));if(moved>6){track.classList.add('drag');track.scrollLeft=grab.s-d;grab.v=lerp(grab.v,e.clientX-grab.l,.5)}grab.l=e.clientX});
+addEventListener('pointerup',()=>{if(!grab)return;const g=grab;grab=null;if(moved<=6)return;const from=cardsW.findIndex(q=>Math.abs(q.x+q.w/2-g.s-track.clientWidth/2)<q.w/2),k=at();slide(k===from&&Math.abs(g.v)>3?k-Math.sign(g.v):k);setTimeout(()=>{if(!grab)track.classList.remove('drag')},520)});
+track.addEventListener('dragstart',e=>e.preventDefault());
+// грає лише те відео, яке видно; поки відкрита сторінка роботи, галерея стоїть
+const seenV=new Set;let resting=false;const vidsIO=new IntersectionObserver(q=>q.forEach(o=>{const v=o.target;if(calm)return;o.isIntersecting?seenV.add(v):seenV.delete(v);o.isIntersecting&&!resting?v.play().catch(()=>{}):v.pause()}),{threshold:.3});$$('video',track).forEach(v=>vidsIO.observe(v));
+let trackX=0,gkey='';track.addEventListener('scroll',()=>trackX=track.scrollLeft,{passive:true});
+function gallery(y){ // картки повертаються до центру й виринають із зірок
+  const key=y+'|'+trackX;if(key===gkey)return;gkey=key;
+  const rise=1-out3(clamp((H-geo.track+y)/(H*.8))),m=trackX+W/2;let n=0;cardsW.forEach((k,i)=>{if(Math.abs(k.x+k.w/2-m)<Math.abs(cardsW[n].x+cardsW[n].w/2-m))n=i});
+  $('#prev').disabled=n===0;$('#next').disabled=n===cardsW.length-1;
+  if(calm)return;
+  cardsW.forEach((k,i)=>{const d=clamp((k.x+k.w/2-m)/(k.w+30),-2,2),a=Math.abs(d);k.in.style.transform=`translateY(${rise*(180+i*90)+a*10}px) rotateY(${-d*24}deg) rotateZ(${rise*(i%2?-6:6)}deg) scale(${1-Math.min(a,1)*.1})`;k.in.style.opacity=(1-Math.min(a,1.4)*.4)*(1-rise)});
+}
+function layout(){W=root.clientWidth;H=innerHeight;gl&&gl.size();bg&&bg.size();cardsW.forEach((k,i)=>{const v=$('video',k.c),f=v&&`works/${WORKS[i].cover}${W<=860?'-m':''}`;if(v&&!v.src.endsWith(f+'.mp4')){v.poster=f+'.jpg';v.src=f+'.mp4';if(!calm&&seenV.has(v))v.play().catch(()=>{})}k.x=k.e.offsetLeft-track.offsetLeft;k.w=k.e.offsetWidth});measure()}
+// розміри рахуємо один раз, а не в кожному кадрі: інакше браузер щоразу перебудовує сторінку
+const geo={sec:[],doc:1,slot:{x:0,y:0,w:1,h:1},pin:0,track:0,endW:0,base:0};
+function off(e,stop){let x=0,y=0;while(e&&e!==stop){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return[x,y]}
+function measure(){
+  const Y=scrollY,hs=$('.hs'),s=slots[0],o=off(s,hs);
+  geo.sec=SECS.map(q=>({t:topOf(q.e),h:q.e.offsetHeight}));geo.doc=root.scrollHeight;
+  geo.slot={x:o[0],y:o[1],w:s.offsetWidth,h:s.offsetHeight};geo.pin=geo.sec[0].h-hs.offsetHeight;
+  geo.track=track.getBoundingClientRect().top+Y;geo.endW=endS.clientWidth;geo.base=baseE.offsetTop;trackX=track.scrollLeft;vX=vtrack.scrollLeft;geo.vt=vtrack.getBoundingClientRect().top+Y;vcards.forEach(k=>{k.x=k.e.offsetLeft-vtrack.offsetLeft;k.w=k.e.offsetWidth});gkey=dkey='';isleW=null;
+  for(const l of letters){const p=off(l.e,hs);l.x=p[0]+l.e.offsetWidth/2;l.y=p[1]+l.e.offsetHeight/2}
+}
+
+/* ── сторінка роботи ── */
+const view=$('#view'),page=$('.page');let cur=0,watch=null,closing=false;
+const hole=()=>{const q=cardsW[cur].c.getBoundingClientRect();return `inset(${Math.max(0,q.top)}px ${Math.max(0,W-q.right)}px ${Math.max(0,H-q.bottom)}px ${Math.max(0,q.left)}px round 30px)`};
+function fill(i){
+  cur=(i+WORKS.length)%WORKS.length;const w=WORKS[cur],E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+  watch&&watch.disconnect();const head=E('h2','',w.title);if(w.title.length>11)head.style.fontSize='clamp(28px,9vw,132px)';page.replaceChildren(head,E('p','sub',w.text||"Ця робота з'явиться тут незабаром."));
+  const go=()=>{const a=E('a','btn solid','Відкрити сайт');a.href=w.link;a.target='_blank';a.rel='noopener';return a};
+  if(w.link)page.append(go());
+  watch=new IntersectionObserver(q=>q.forEach(o=>{o.target.classList.toggle('in',o.isIntersecting||o.target.classList.contains('in'));if(!calm)$$('video',o.target).forEach(v=>o.isIntersecting&&v.offsetWidth?v.play().catch(()=>{}):v.pause())}),{root:view,threshold:.12});
+  if(w.cover&&!(w.parts&&w.parts[0][0]===w.cover)){const b=E('div','lead-v'),v=clip(w.cover+(W<=860?'-m':''),true);v.setAttribute('aria-label',w.title);b.append(v);page.append(b);watch.observe(b)}
+  (w.parts||[]).forEach(([f,name,txt])=>{const s=E('section','part'),d=E('div','show');[['d',''],['m','-m']].forEach(([c,x])=>{const b=E('div','scr '+c),v=clip(f+x);v.setAttribute('aria-label',w.title+': '+name);b.append(v);d.append(b)});s.append(E('h3','',name),E('p','',txt),d);page.append(s);watch.observe(s)});
+  if(!w.parts){const b=E('div','blank');b.style.setProperty('--c',greys[cur%6]);page.append(b)}
+  const f=E('div','fin'),n=E('button','btn glass','Наступна робота');n.type='button';n.onclick=()=>{const k=(cur+1)%WORKS.length;const go=()=>{fill(k);view.scrollTop=0;slide(k)};if(calm)return go();page.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-60px)'}],{duration:220,easing:'ease-in'}).onfinish=()=>{go();page.animate([{opacity:0,transform:'translateY(90px)'},{opacity:1,transform:'none'}],{duration:600,easing:'cubic-bezier(.16,1,.3,1)'})}};
+  if(w.link&&w.parts)f.append(go());f.append(n);page.append(f);tr(page);
+}
+const rest=on=>{resting=on;if(!calm)seenV.forEach(v=>on?v.pause():v.play().catch(()=>{}))};
+function show(i){fill(i);rest(true);view.showModal();view.scrollTop=0;$('#shut').focus({preventScroll:true});if(calm)return;
+  view.animate([{clipPath:hole()},{clipPath:'inset(0px 0px 0px 0px round 0px)'}],{duration:700,easing:'cubic-bezier(.7,0,.15,1)'});
+  page.animate([{opacity:0,transform:'translateY(110px)'},{opacity:1,transform:'none'}],{duration:800,delay:240,fill:'backwards',easing:'cubic-bezier(.16,1,.3,1)'})}
+function hide(){if(closing)return;const end=()=>{closing=false;view.close();rest(false);watch.disconnect();page.replaceChildren();cardsW[cur].e.focus({preventScroll:true})};if(calm)return end();closing=true;
+  view.animate([{clipPath:'inset(0px 0px 0px 0px round 0px)',opacity:1},{clipPath:hole(),opacity:1,offset:.8},{clipPath:hole(),opacity:0}],{duration:560,easing:'cubic-bezier(.6,0,.1,1)',fill:'forwards'}).onfinish=a=>{end();a.target.cancel()}}
+$('#shut').onclick=hide;view.addEventListener('cancel',e=>{e.preventDefault();hide()});
+
+/* ── відеопрезентації ── */
+const vtrack=$('.vtrack'),reel=$('#reel'),PLAY='<svg viewBox="0 0 24 24"><path d="M7 4.500v15l12.500-7.500z"/></svg>';
+const vcards=VIDEOS.map((v,i)=>{const e=document.createElement('button');e.type='button';e.className='vcard';
+  e.innerHTML=`<span><span class="vc"><i>${PLAY}</i></span><span class="cap"><span><b></b><small></small></span></span></span>`;
+  $('b',e).textContent=v.title;$('small',e).textContent=v.kind;e.setAttribute('aria-label','Відкрити: '+v.title);
+  const c=$('.vc',e),m=clip(v.file);m.controls=false;c.prepend(m);vidsIO.observe(m);
+  if(!calm&&matchMedia('(hover:hover)').matches){e.onpointermove=p=>{const q=e.getBoundingClientRect(),a=(p.clientX-q.left)/q.width-.5,b=(p.clientY-q.top)/q.height-.5;c.style.rotate=`${(-b).toFixed(3)} ${a.toFixed(3)} 0 ${(Math.hypot(a,b)*26).toFixed(1)}deg`};e.onpointerleave=()=>c.style.rotate=''}
+  e.onclick=()=>watchIt(i);vtrack.append(e);return{e,in:e.firstChild,c,m,x:0,w:1}});
+let vX=0,dkey='';vtrack.addEventListener('scroll',()=>vX=vtrack.scrollLeft,{passive:true});
+function deck(y){ // картки лежать колодою і роздаються, поки гортаєш
+  const key=y+'|'+vX;if(key===dkey)return;dkey=key;
+  const k=out3(clamp((H-geo.vt+y)/(H*.82))),u=1-k,m=vX+W/2,small=W<=860;
+  vcards.forEach((q,i)=>{const o=m-q.x-q.w/2,d=clamp(-o/(q.w+14),-2,2),a=Math.abs(d),j=i-1.5;
+    q.in.style.transform=small?`translate(${o*u*.8}px,${u*150+Math.min(a,1)*8}px) rotateY(${-d*22*k}deg) rotateZ(${j*8*u}deg) scale(${1-Math.min(a,1)*.08*k})`
+      :`translate(${o*u}px,${u*(190+Math.abs(j)*26)}px) rotateZ(${j*9*u}deg) rotateY(${-j*4*k}deg)`;
+    q.in.style.opacity=clamp(k*2.2)*(small?1-Math.min(a,1.4)*.35*k:1)});
+}
+// перегляд: картка вилітає в плеєр, між роликами перегортання, униз закриває
+const rvid=$('.rv video'),rv=$('.rv'),rbox=$('.rbox'),ghost=$('.ghost'),seek=$('#rseek'),bars=['.dim','.rtop','.rbar','#rprev','#rnext'].map(q=>$(q));
+let ri=0,rshut=false,busy=false,pull=null,scrub=false,mute=false,token=0;
+const EASE='cubic-bezier(.2,.9,.2,1)';
+function snap(src,poster){const w=src.videoWidth||540,h=src.videoHeight||960;ghost.width=Math.min(w,720);ghost.height=ghost.width*h/w;const g=ghost.getContext('2d');try{if(src.readyState>1)g.drawImage(src,0,0,ghost.width,ghost.height);else{const p=new Image;p.onload=()=>g.drawImage(p,0,0,ghost.width,ghost.height);p.src=poster}}catch(e){}ghost.style.display='block'}
+function start(){rvid.muted=mute;const n=++token;return rvid.play().catch(()=>{if(n!==token||!reel.open)return;rvid.muted=mute=true;sound();return rvid.play().catch(()=>{})})}
+const sound=()=>$('#rsound').setAttribute('aria-pressed',!mute);
+function load(i){ri=(i+VIDEOS.length)%VIDEOS.length;const v=VIDEOS[ri];put($('.rtop b'),v.title);put($('.rtop small'),v.kind);rvid.poster=`works/${v.file}-0.jpg`;rvid.src=`works/${v.file}-full.mp4`;seek.value=0;seek.style.setProperty('--p','0%');$('.rbar time').textContent='0:00';sound();start()}
+const toCard=()=>{const a=vcards[ri].c.getBoundingClientRect(),b=rbox.getBoundingClientRect();return `translate(${a.left+a.width/2-b.left-b.width/2}px,${a.top+a.height/2-b.top-b.height/2}px) scale(${a.width/b.width})`};
+const fadeBars=(a,b,o)=>bars.map(e=>e.animate([{opacity:a},{opacity:b}],o));
+function watchIt(i){if(reel.open)return;$('#cur').classList.remove('on');const card=vcards[i];rest(true);rshut=false;reel.showModal();snap(card.m,`works/${VIDEOS[i].file}.jpg`);load(i);$('#rx').focus({preventScroll:true});
+  if(calm){ghost.style.display='none';return}
+  const from=toCard();card.c.style.visibility='hidden';busy=true;
+  fadeBars(0,1,{duration:420,easing:'ease-out'});
+  // переворот картки: спереду живий кадр, на звороті вже сам ролик
+  const o={duration:820,easing:'cubic-bezier(.35,0,.1,1)'},fly=(x,y)=>[{transform:from+` rotateY(${x}deg)`},{transform:`translate(0,0) scale(1) rotateY(${y}deg)`}];
+  rv.animate(fly(-180,0),o);ghost.animate(fly(0,180),o).onfinish=()=>{ghost.style.display='none';busy=false;card.c.style.visibility=''}}
+function turn(d,x=0){if(busy)return;if(calm)return load(ri+d);busy=true;snap(rvid,rvid.poster);load(ri+d);
+  const w=rbox.offsetWidth,o={duration:620,easing:EASE},out=x-d*w*.4;
+  ghost.animate([{transform:`translateX(${x}px) rotateY(${x/w*40}deg)`,opacity:1},{transform:`translateX(${-d*w*1.05}px) rotateY(${-d*75}deg)`,opacity:0}],o);
+  rv.animate([{transform:`translateX(${d*w*1.05+x}px) rotateY(${d*75}deg)`,opacity:.2},{transform:'none',opacity:1}],o).onfinish=()=>{ghost.style.display='none';busy=false};rv.style.transform='';
+  $('.rtop>div').animate([{opacity:0,transform:`translateX(${d*40}px)`},{opacity:1,transform:'none'}],o)}
+function closeIt(y=0){if(rshut||!reel.open)return;rshut=true;token++;rvid.pause();const c=vcards[ri];
+  const end=()=>{reel.close();rvid.removeAttribute('src');rvid.load();rv.style.transform='';c.c.style.visibility='';rshut=busy=false;rest(false);c.e.focus({preventScroll:true})};
+  if(W<=860){vtrack.style.scrollSnapType='none';vtrack.scrollLeft=c.x+c.w/2-W/2;vtrack.style.scrollSnapType='';vX=vtrack.scrollLeft;dkey='';deck(scrollY)}
+  if(calm)return end();busy=true;c.c.style.visibility='hidden';
+  const now=reel.querySelector('.dim').style.opacity||1;fadeBars(now,0,{duration:460,easing:'ease-in',fill:'forwards'}).forEach((a,i,l)=>a.onfinish=()=>i||setTimeout(()=>{l.forEach(q=>q.cancel());bars[0].style.opacity=''},60));
+  rv.animate([{transform:y?`translateY(${y}px) scale(${1-y/1800})`:'none'},{transform:toCard()}],{duration:480,easing:'cubic-bezier(.5,0,.1,1)',fill:'forwards'}).onfinish=a=>{end();a.target.cancel()}}
+$('#rx').onclick=()=>closeIt();$('#rprev').onclick=()=>turn(-1);$('#rnext').onclick=()=>turn(1);
+const toggle=()=>rvid.paused?start():rvid.pause();$('#rplay').onclick=toggle;
+$('#rsound').onclick=()=>{mute=!mute;rvid.muted=mute;sound()};
+rvid.onplay=()=>reel.classList.add('play');rvid.onpause=()=>reel.classList.remove('play');rvid.onended=()=>turn(1);
+rvid.ontimeupdate=()=>{if(scrub||!rvid.duration)return;const p=rvid.currentTime/rvid.duration;seek.value=p*1000;seek.style.setProperty('--p',p*100+'%');const q=Math.floor(rvid.currentTime);$('.rbar time').textContent=`${Math.floor(q/60)}:${String(q%60).padStart(2,'0')}`};
+seek.oninput=()=>{scrub=true;seek.style.setProperty('--p',seek.value/10+'%');if(rvid.duration)rvid.currentTime=seek.value/1000*rvid.duration};seek.onchange=()=>scrub=false;
+reel.addEventListener('cancel',e=>{e.preventDefault();closeIt()});
+reel.addEventListener('keydown',e=>{if(e.target===seek)return;if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1);if(e.key===' '&&!e.target.closest('button')){e.preventDefault();toggle()}});
+rbox.onpointerdown=e=>{if(busy||e.button)return;pull={x:e.clientX,y:e.clientY,dx:0,dy:0};rbox.setPointerCapture(e.pointerId)};
+rbox.onpointermove=e=>{if(!pull)return;pull.dx=e.clientX-pull.x;pull.dy=e.clientY-pull.y;if(!pull.ax&&Math.hypot(pull.dx,pull.dy)>9)pull.ax=Math.abs(pull.dx)>Math.abs(pull.dy)?'x':'y';if(calm)return;
+  if(pull.ax==='x')rv.style.transform=`translateX(${pull.dx}px) rotateY(${pull.dx/rbox.offsetWidth*40}deg)`;
+  if(pull.ax==='y'){const y=Math.max(0,pull.dy);rv.style.transform=`translateY(${y}px) scale(${1-y/1800})`;bars[0].style.opacity=1-Math.min(.6,y/500)}};
+rbox.onpointerup=rbox.onpointercancel=e=>{const p=pull;pull=null;if(!p)return;if(e.type==='pointerup'&&!p.ax)return toggle();
+  if(e.type==='pointerup'&&p.ax==='x'&&Math.abs(p.dx)>50)return turn(p.dx<0?1:-1,p.dx);if(e.type==='pointerup'&&p.ax==='y'&&p.dy>90)return closeIt(p.dy);
+  const f=rv.style.transform;rv.style.transform='';bars[0].style.opacity='';if(f&&!calm)rv.animate([{transform:f},{transform:'none'}],{duration:450,easing:'cubic-bezier(.2,1.5,.4,1)'})};
+
+/* ── Telegram ── */
+const link=t=>TELEGRAM?`https://t.me/${TELEGRAM}${t?'?text='+encodeURIComponent(t):''}`:'';
+const toast=s=>note(s);
+function wire(a,t){const u=link(t);if(u){a.href=u;a.target='_blank';a.rel='noopener'}else{a.role='button';a.tabIndex=0;a.onclick=()=>toast('Тут відкриється Telegram, щойно додамо нік');a.onkeydown=e=>{if(e.key==='Enter')a.onclick()}}}
+$$('.tg').forEach(a=>wire(a));
+const USER='@'+TELEGRAM;$('.bar b').textContent=NAME;$('#state').textContent=USER;$('.bar>span').innerHTML=crown();
+
+const ICON={
+ heart:'<svg viewBox="0 0 24 24"><path d="M12 20.500C5.500 16 2.500 12.600 2.500 8.900 2.500 6 4.700 4 7.300 4c1.900 0 3.600 1 4.700 2.800C13.100 5 14.800 4 16.700 4c2.600 0 4.800 2 4.800 4.900 0 3.700-3 7.100-9.500 11.600Z"/></svg>',
+ flame:'<svg viewBox="0 0 24 24"><path d="M12.500 1.500c.7 4-4.900 6.400-6.900 10.300C3 17 6.500 22.500 12 22.500s9.200-4.700 7.500-10c-.6-1.900-1.700-3.100-2.300-4.700-.7 1.200-1.200 2-2.300 2.600.6-3.300-.3-6.800-2.400-8.900Z"/></svg>',
+ like:'<svg viewBox="0 0 24 24"><path d="M2 10.500h4.500V21H2zM8 21V10.200L12.300 2c1.800 0 2.900 1.500 2.500 3.200L14 9h5.600c1.500 0 2.600 1.400 2.300 2.900l-1.500 7.200A2.400 2.400 0 0 1 18 21Z"/></svg>',
+ star:'<svg viewBox="0 0 24 24"><path d="M12 1c1.200 7 4 9.800 11 11-7 1.200-9.800 4-11 11-1.200-7-4-9.800-11-11 7-1.200 9.800-4 11-11Z"/></svg>'};
+const log=$('#log'),wait=ms=>new Promise(r=>setTimeout(r,calm?0:ms));
+const down=()=>log.scrollTo({top:1e6,behavior:calm?'auto':'smooth'});
+function msg(html,cls=''){const e=document.createElement('div');e.className='msg pop '+cls;e.innerHTML=html;tr(e);e.tabIndex=0;e.role='button';
+  e.onclick=ev=>{if(ev.target.closest('a'))return;pick(e)};
+  e.onkeydown=ev=>{if(ev.key==='Enter'&&ev.target===e)pick(e)};
+  log.append(e);down();return e}
+async function typing(ms){put($('#state'),'друкує…');const e=document.createElement('div');e.className='msg pop dots';e.innerHTML='<s></s><s></s><s></s>';log.append(e);down();await wait(ms);e.remove();put($('#state'),USER)}
+let picker;const unpick=()=>{picker&&picker.remove();picker=null};
+function pick(e){unpick();const ph=$('.cols'),r=e.getBoundingClientRect(),b=ph.getBoundingClientRect();
+  picker=document.createElement('div');picker.className='pick glass';picker.style.background='rgba(34,34,34,.94)';
+  picker.style.left=clamp(r.left-b.left,8,b.width-200)+'px';picker.style.top=Math.max(6,r.top-b.top-58)+'px';
+  for(const k in ICON){const o=document.createElement('button');o.innerHTML=ICON[k];o.setAttribute('aria-label','Реакція: '+({heart:'серце',flame:'вогонь',like:'палець угору',star:'зірка'})[k]);tr(o);
+    o.onclick=ev=>{ev.stopPropagation();unpick();let g=$('.got',e);if(!g){g=document.createElement('span');g.className='got';e.append(document.createElement('br'),g)}g.innerHTML=ICON[k];burst(g,k)};picker.append(o)}
+  ph.append(picker)}
+document.addEventListener('pointerdown',e=>{if(picker&&!picker.contains(e.target))unpick()});
+function burst(g,k){if(calm)return;const r=g.getBoundingClientRect(),x=r.left+r.width/2-10,y=r.top+r.height/2-10;
+  g.animate([{scale:0},{scale:1.5},{scale:1}],{duration:600,easing:'cubic-bezier(.2,1.6,.4,1)'});
+  for(let i=0;i<18;i++){const f=document.createElement('span');f.className='fly';f.innerHTML=ICON[k];document.body.append(f);
+    const a=Math.random()*6.283,d=50+Math.random()*110,s=.5+Math.random()*1.300,X=x+Math.cos(a)*d,Y=y+Math.sin(a)*d-40;
+    f.animate([{transform:`translate(${x}px,${y}px) scale(0)`},{transform:`translate(${X}px,${Y}px) scale(${s}) rotate(${a*50}deg)`,opacity:1,offset:.45},{transform:`translate(${X}px,${Y+130}px) scale(${s*.3}) rotate(${a*110}deg)`,opacity:0}],{duration:1000+Math.random()*600,easing:'cubic-bezier(.1,.8,.4,1)'}).onfinish=()=>f.remove()}}
+let talked=false;
+async function talk(){if(talked)return;talked=true;
+  await wait(400);msg('Треба зробити сайт, зможете?','me');
+  await wait(500);await typing(800);msg('Та без питань. Які строки?');
+  await wait(800);msg('За тиждень','me');
+  await wait(400);await typing(800);msg('Мені вистачить 24 годин');
+  await wait(900);const p=document.createElement('div');p.className='later pop';p.textContent='Через 5 годин';log.append(tr(p));down();
+  await wait(600);await typing(700);msg('<span><img src="works/show.jpg" alt="Розмите фото сайту"></span>','photo');
+  await wait(1100);msg('Аху*ть','me')}
+$('.chips').innerHTML=['Потрібен моушн','Потрібен інтерфейс','Потрібна айдентика'].map(t=>`<button class="glass" type="button">${t}</button>`).join('');
+const draft=$('#draft');
+$$('.chips button').forEach(b=>b.onclick=()=>{draft.value=t('Привіт!')+' '+b.textContent;send()});
+async function send(){const txt=draft.value.trim();if(!txt)return draft.focus();
+  const r=draft.getBoundingClientRect();draft.value='';const e=msg('','me');e.dataset.raw='';e.textContent=txt;e.classList.remove('pop');down();
+  if(!calm){const q=e.getBoundingClientRect();e.animate([{transform:`translate(${r.left-q.left}px,${r.top-q.top}px)`,background:'#2a2a2a',color:'#fff'},{transform:'none'}],{duration:520,easing:'cubic-bezier(.2,1.1,.3,1)'})}
+  await wait(500);await typing(900);note('Повідомлення готове');const a=msg('Текст готовий. Надішли його мені в Telegram:<br><a class="open-tg">Відкрити в Telegram</a>');wire($('a',a),txt)}
+$('form').onsubmit=e=>{e.preventDefault();send()};
+
+/* ── навігація ── */
+const SECS=[['start','Меню','Початок'],['works','Роботи','Роботи'],['videos','Відео','Відеопрезентації'],['chat','Чат','Чат'],['contact','Контакти','Контакти']].map(([id,name,menu])=>({id,name,menu,e:document.getElementById(id)}));
+const chatS=$('#chat'),endS=$('#contact'),isle=$('#isle');
+const face=()=>AVATAR?`<img src="${AVATAR}" alt="">`:crown();
+const waN=WHATSAPP.replace(/\D/g,''),waL='https://wa.me/'+waN,waI='<svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
+$('.menu').innerHTML=`<div class="who"><span class="ava"></span><div><b data-raw>${NAME}</b><small>Дизайнер · моушн та інтерфейси</small></div><button type="button" aria-label="Закрити"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>`
+ +SECS.map((s,i)=>`<a href="#${s.id}"><i>0${i+1}</i><span>${s.menu}</span></a>`).join('')
+ +`<div class="lrow"><span>Мова</span><div class="langs" role="group" aria-label="Мова">${LANGS.map(l=>`<button type="button" lang="${l[0]}" aria-label="${l[2]}">${l[1]}</button>`).join('')}</div></div>`
+ +`<div class="wr"><a class="cta tg" aria-label="Написати в Telegram">${$('.btn.tg svg').outerHTML}<span data-raw>Telegram</span></a>`
+ +(waN?`<a class="cta wa" href="${waL}" target="_blank" rel="noopener" aria-label="Написати в WhatsApp">${waI}<span data-raw>WhatsApp</span></a>`:'')+'</div>';wire($('.menu .tg'));
+$$('#isle .ava').forEach(e=>e.innerHTML=face());$('.keys').innerHTML=(/Mac|iPhone|iPad/.test(navigator.platform)?['⌘','K']:['Ctrl','K']).map(k=>`<kbd>${k}</kbd>`).join('');
+function clock(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:ZONE,hour:'2-digit',minute:'2-digit',timeZoneName:'shortOffset'}).formatToParts(new Date).map(q=>[q.type,q.value]));
+  $('.mini time').innerHTML=`<span>${p.hour}<u>:</u>${p.minute}</span><i>${p.timeZoneName}</i>`;setTimeout(clock,60200-Date.now()%60000)}
+try{clock()}catch(e){$('.mini time').remove()}
+const topOf=e=>e.getBoundingClientRect().top+scrollY;
+const mid=(e,k)=>topOf(e)+(e.offsetHeight-H)*k;
+const spot=id=>{const e=document.getElementById(id);return calm?topOf(e)-60:id==='start'?0:id==='chat'?mid(e,.28):id==='contact'?root.scrollHeight:topOf(e)};
+$$('a[href^="#"]').forEach(a=>a.onclick=e=>{e.preventDefault();open=false;scrollTo({top:spot(a.hash.slice(1)),behavior:calm?'auto':'smooth'})});
+let act=0,open=false,noteT=0;
+function note(s){const n=$('.note');n.innerHTML='<svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><path d="m4 13 5 5L20 6"/></svg>';n.append(t(s));isleW=null;noteT=performance.now()+3000}
+const mini=$('.mini'),menu=$('.menu'),fine=matchMedia('(hover:hover)').matches;
+mini.onclick=()=>{open=true;kick(260,120)};mini.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open=true;setTimeout(()=>$('a',menu).focus(),350)}};
+isle.onmouseenter=()=>{if(isle.dataset.s==='mini')kick(170,90)};
+const shut=()=>{open=false;if(menu.contains(document.activeElement))mini.focus({preventScroll:true})};
+$('.who button').onclick=shut;
+addEventListener('keydown',e=>{if(view.open||reel.open)return;if(e.key==='Escape')shut();
+  else if((e.metaKey||e.ctrlKey)&&e.code==='KeyK'){e.preventDefault();if(open)shut();else{mini.onclick();setTimeout(()=>$('a',menu).focus({preventScroll:true}),350)}}});
+document.addEventListener('pointerdown',e=>{if(!isle.contains(e.target))open=false});
+// перемикач мов
+const lb=$('.langs');
+function speak(again){ // застосувати мову до всього сайту, лишаючись на тому самому місці
+  const sec=SECS[act].e,k=(scrollY-topOf(sec))/sec.offsetHeight;
+  root.lang=lang;document.title=t('Портфоліо дизайнера');lb.style.setProperty('--l',LANGS.findIndex(l=>l[0]===lang));
+  $$('button',lb).forEach(b=>b.setAttribute('aria-pressed',b.lang===lang));
+  tr(document.body);title(again);layout();world=null;
+  if(again)scrollTo({top:topOf(sec)+k*sec.offsetHeight,behavior:'auto'});
+}
+$$('button',lb).forEach(b=>b.onclick=()=>{
+  if(b.lang===lang)return;lang=b.lang;try{localStorage.setItem('lang',lang)}catch(e){}
+  const m=$('main');if(calm)return speak(true);
+  const q=b.getBoundingClientRect();ripple(q.left+26,q.top+22);
+  m.animate([{opacity:1},{opacity:0}],{duration:170,fill:'forwards'}).onfinish=a=>{speak(true);a.target.cancel();m.animate([{opacity:0},{opacity:1}],{duration:380,easing:'ease-out'})}});
+// пружина острова: ширина, висота, радіус
+const kick=(a,b)=>{const k=W<=860?.5:1;spr[0].v+=a*k;spr[1].v+=b*k};
+// на телефоні острів спершу каже головне, а тоді стискається до розміру справжнього
+let told=false;setTimeout(()=>{told=true;isle.classList.add('tiny');isleW=null},calm?0:4200);
+const spr=[300,50,25].map(x=>({x,v:0}));
+let isleW=null;
+function island(now,dt){
+  const st=now<noteT?'note':open?'menu':'mini';
+  if(isle.dataset.s!==st){isle.dataset.s=st;isleW=null;mini.setAttribute('aria-expanded',st==='menu')}
+  if(!isleW){const el=$('.'+st);isleW=[el.offsetWidth,el.offsetHeight]}
+  const goal=[isleW[0],isleW[1],st==='menu'?34:isleW[1]/2];
+  if(first||calm)spr.forEach((q,i)=>{q.x=goal[i];q.v=0});
+  else for(let s=0;s<6;s++)spr.forEach((q,i)=>{q.v+=((goal[i]-q.x)*(i?300:210)-q.v*(i?24:19))*dt/6;q.x+=q.v*dt/6});
+  if(first||calm||spr.some((q,i)=>Math.abs(q.x-goal[i])>.05||Math.abs(q.v)>.5)||isle.style.width!==goal[0]+'px'){
+  if(!first&&spr.every((q,i)=>Math.abs(q.x-goal[i])<=.05&&Math.abs(q.v)<=.5))spr.forEach((q,i)=>{q.x=goal[i];q.v=0});
+  isle.style.width=spr[0].x+'px';isle.style.height=spr[1].x+'px';isle.style.borderRadius=Math.max(0,Math.min(spr[2].x,spr[1].x/2))+'px'}
+}
+// магнітні кнопки
+if(fine&&!calm)$$('.btn').forEach(b=>{b.onpointermove=e=>{const q=b.getBoundingClientRect();b.style.setProperty('--mx',(e.clientX-q.left-q.width/2)*.22+'px');b.style.setProperty('--my',(e.clientY-q.top-q.height/2)*.3+'px')};b.onpointerleave=()=>{b.style.removeProperty('--mx');b.style.removeProperty('--my')}});
+let speed=1,rx=0,sy=scrollY,vel=0,flow=0,mood=0;
+
+/* ── фізика ── */
+const copy=async t=>{try{await navigator.clipboard.writeText(t);note('Скопійовано')}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();note(ok?'Скопійовано':t)}};
+if(waN)CONTACTS.unshift({name:'',text:'Написати в WhatsApp',link:waL,icon:waI});
+$('.contacts').innerHTML=`<div class="contact"><a class="tg"><i>${$('.btn.tg svg').outerHTML}</i><span><small>Telegram</small><b></b></span></a><button type="button">Копіювати<svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 8V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h2"/></svg></button></div>`+CONTACTS.map(c=>`<div class="contact"><a target="_blank" rel="noopener">${c.icon?`<i>${c.icon}</i><span>`:'<span style="padding-left:18px">'}<small></small><b></b></span></a><button type="button">Копіювати<svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 8V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h2"/></svg></button></div>`).join('');
+$$('.contact').forEach((e,i)=>{const c=i?CONTACTS[i-1]:{text:'@'+TELEGRAM};$('b',e).textContent=c.text;if(i){$('small',e).textContent=c.name;$('a',e).href=c.link}else wire($('a',e));if(c.icon){$('small',e).remove();$('button',e).remove();return}$('button',e).onclick=()=>copy(c.text);$('button',e).setAttribute('aria-label','Копіювати '+c.text)});
+const TOYS=[['Моушн',''],['Інтерфейси','d'],['Айдентика','t'],['Сайти',''],['Логотипи','d'],['Анімація','t'],['3D','o d'],['UI','sq t'],[0,'o','heart'],[0,'sq d','flame'],[0,'o t','like'],['Aa','sq'],['60 fps','d'],['Прототипи','']],toysS=$('.end'),pit=$('.pit'),baseE=$('.base');
+pit.insertAdjacentHTML('beforeend',TOYS.map(([t,c,i])=>`<div class="toy ${c}">${t||ICON[i]}</div>`).join(''));
+$$('.toy.sq,.toy.o').forEach(e=>e.style.justifyContent='center');
+let world=null,fl=[0,0];const toyE=$$('.toy');
+if(calm||!window.Matter)root.classList.add('flat2');
+function drop(){
+  const M=Matter,w=toysS.clientWidth,h=baseE.offsetTop;fl=[w,h];world=M.Engine.create();world.gravity.y=1.25;
+  const wall=(x,y,a,b)=>M.Bodies.rectangle(x,y,a,b,{isStatic:true});
+  M.Composite.add(world.world,[wall(w/2,h+100,w*3,200),wall(-100,h/2,200,h*4),wall(w+100,h/2,200,h*4),wall(w/2,-2600,w*3,200)]);
+  toyE.forEach((e,i)=>{const a=e.offsetWidth,b=e.offsetHeight,o={restitution:.5,friction:.25,frictionAir:.012,angle:(rnd(i)-.5)*1.4},x=w*(.12+.76*rnd(i+5)),y=-80-i*110;
+    const B=e.classList.contains('o')?M.Bodies.circle(x,y,a/2,o):M.Bodies.rectangle(x,y,a,b,{...o,chamfer:{radius:b/2-1}});e.B=B;e.sz=[a,b];M.Composite.add(world.world,B);
+    e.onpointerdown=v=>{e.setPointerCapture(v.pointerId);const at=v=>{const q=toysS.getBoundingClientRect();return{x:v.clientX-q.left,y:v.clientY-q.top}},p=at(v),c=M.Constraint.create({pointA:p,bodyB:B,pointB:{x:p.x-B.position.x,y:p.y-B.position.y},stiffness:.16,damping:.08,length:0});M.Composite.add(world.world,c);
+      e.onpointermove=v=>c.pointA=at(v);e.onpointerup=e.onpointercancel=()=>{M.Composite.remove(world.world,c);e.onpointermove=null}}});
+}
+let pg=0;
+function physics(dt){
+  const q={top:geo.sec[4].t-scrollY};if(q.top>H)return;if(world&&(Math.abs(fl[0]-geo.endW)>4||Math.abs(fl[1]-geo.base)>4))world=null;if(!world){if(q.top<H*.35)drop();else{toyE.forEach(e=>e.style.transform='translateY(-400px)');return}}
+  world.gravity.x=mx*.12;
+  // різкий скрол підкидає предмети
+  if(Math.abs(vel)>1.6&&performance.now()-pg>500){pg=performance.now();toyE.forEach((e,i)=>Matter.Body.setVelocity(e.B,{x:(rnd(i+pg)-.5)*16,y:-8-rnd(i+3)*13}))}
+  for(let i=0;i<2;i++)Matter.Engine.update(world,Math.min(dt*500,16));
+  toyE.forEach(e=>e.style.transform=`translate(${e.B.position.x-e.sz[0]/2}px,${e.B.position.y-e.sz[1]/2}px) rotate(${e.B.angle}rad)`);
+}
+const ht=$('.ht'),worksS=$('.works');
+function scenes(y){
+  if(y<H*2.5){const k=span(y,H*.04,H*.29);ht.style.opacity=1-k;ht.style.transform=k?`translateY(${-k*90}px) scale(${1-k*.08})`:'';ht.style.visibility=k>=1?'hidden':''}
+  const q=geo.sec[1];if(q.t-y<H&&q.t+q.h>y)gallery(y);const v=geo.sec[2];if(v.t-y<H&&v.t+v.h>y)deck(y);
+}
+/* ── іскри, хвилі від кліку, мітка курсора ── */
+let sk=0;addEventListener('scroll',()=>$('#cur').classList.remove('on'),{passive:true});
+addEventListener('pointerdown',e=>{if(!calm&&e.target.closest&&!e.target.closest('#isle,dialog,input'))ripple(e.clientX,e.clientY)});
+addEventListener('pointermove',e=>{
+  const c=$('#cur'),t=e.target.closest&&e.target.closest('.wcard,.vcard');c.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;
+  const on=fine&&!!t&&!view.open&&!reel.open;c.classList.toggle('on',on);if(on)c.firstChild.textContent=tt('Відкрити');
+  if(calm||!fine||performance.now()-sk<70||Math.hypot(e.movementX,e.movementY)<5)return;sk=performance.now();
+  const f=document.createElement('span');f.className='fly';f.style.color='#fff';f.innerHTML=ICON.star;document.body.append(f);const a=Math.random()*6.28,s=.25+Math.random()*.7,x=e.clientX-10,y=e.clientY-10;
+  f.animate([{transform:`translate(${x}px,${y}px) scale(0)`},{transform:`translate(${x+Math.cos(a)*22}px,${y+Math.sin(a)*22}px) scale(${s}) rotate(60deg)`,offset:.3},{transform:`translate(${x+Math.cos(a)*44}px,${y+Math.sin(a)*44+46}px) scale(0) rotate(200deg)`}],{duration:850,easing:'ease-out'}).onfinish=()=>f.remove()},{passive:true});
+
+/* ── розпилення чату: кожна частинка бере колір і місце зі справжнього екрана ── */
+// край не рівний: смуга зерен, які зникають по одному, тож сторінка розсипається, а не обрізається
+const EDGE=220,grain=(()=>{if(calm)return'';const w=512,h=EDGE,c=document.createElement('canvas'),x=c.getContext('2d');c.width=w;c.height=h;const T=6.28318/w;
+  for(let y=0;y<h;y+=2)for(let i=0;i<w;i+=2){const wave=.13*Math.sin(i*T*2+1)+.08*Math.sin(i*T*5+y*.02)+.06*Math.sin(i*T*11-y*.05);if(Math.random()>clamp(y/h*1.25-.12+wave*Math.min(1,(h-y)/40))){x.fillRect(i,y,2,2)}}
+  return `url(${c.toDataURL()})`})();
+const erode=(q,F)=>{const v=F===null?'none':`linear-gradient(#000,#000) 0 0/100% ${Math.max(0,F-EDGE+1).toFixed(1)}px no-repeat,${grain} 0 ${(F-EDGE).toFixed(1)}px/512px ${EDGE}px repeat-x`;if(q.was!==v){q.was=v;q.e.style.webkitMask=q.e.style.mask=v}};
+let dust=null;
+if(!calm)try{
+  const c=$('#dust'),g=c.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});if(!g)throw 0;
+  const pr=g.createProgram(),sh=(k,q)=>{const o=g.createShader(k);g.shaderSource(o,q);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))throw g.getShaderInfoLog(o);g.attachShader(pr,o)};
+  sh(g.VERTEX_SHADER,`attribute vec4 a;attribute vec2 b;uniform vec2 res;uniform float F,E,t,dpr;varying vec4 v;
+  void main(){float x=a.x,y=a.y,lum=a.z,s1=a.w,s2=b.x,big=b.y,f=F-220.*s1;
+   float p=clamp((y-f)/(res.y*(.32+s2*.4)),0.,1.),e=p*p*(3.-2.*p);
+   vec2 o=vec2(x,y);o.x+=(sin(y*.011+s2*5.+t*.5)*70.+(s1-.5)*190.+40.)*e;o.y-=(60.+s2*250.)*e+sin(x*.013+s1*6.+t*.6)*34.*e;
+   o+=vec2(sin(t*1.3+s1*40.),cos(t*1.1+s2*40.))*3.*smoothstep(0.,.1,p);
+   float al=y<f?0.:pow(1.-p,1.5)*mix(.6,1.,lum)*mix(1.,.22,smoothstep(E+20.,E+110.,o.y));v=vec4(vec3(mix(.2,1.,lum)),al);
+   gl_Position=al<=.004?vec4(2.,2.,2.,1.):vec4(o.x/res.x*2.-1.,1.-o.y/res.y*2.,0.,1.);gl_PointSize=(big*(1.-e*.45)+step(.985,s2)*1.6)*dpr;}`);
+  sh(g.FRAGMENT_SHADER,`precision mediump float;varying vec4 v;void main(){float d=length(gl_PointCoord-.5);float a=v.a*smoothstep(.5,.3,d);gl_FragColor=vec4(v.rgb*a,a);}`);
+  g.bindAttribLocation(pr,0,'a');g.bindAttribLocation(pr,1,'b');g.linkProgram(pr);g.useProgram(pr);
+  const buf=g.createBuffer(),U=k=>g.getUniformLocation(pr,k),L={res:U('res'),F:U('F'),E:U('E'),t:U('t'),dpr:U('dpr')};let n=0,on=false;
+  g.bindBuffer(g.ARRAY_BUFFER,buf);g.enableVertexAttribArray(0);g.enableVertexAttribArray(1);g.vertexAttribPointer(0,4,g.FLOAT,false,24,0);g.vertexAttribPointer(1,2,g.FLOAT,false,24,16);
+  g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);
+  const pic=document.createElement('canvas'),x=pic.getContext('2d',{willReadFrequently:true});
+  function shot(){ // спрощений знімок чату: бульбашки, кнопки й слова на своїх місцях
+    pic.width=Math.ceil(W/2);pic.height=Math.ceil(H/2);x.fillStyle='#000';x.fillRect(0,0,pic.width,pic.height);x.setTransform(.5,0,0,.5,0,0);
+    const box=$('#log').getBoundingClientRect(),st=chatS.firstElementChild;
+    const rr=(q,k)=>{const R=Math.min(k,q.width/2,q.height/2);x.beginPath();x.moveTo(q.left+R,q.top);x.arcTo(q.right,q.top,q.right,q.bottom,R);x.arcTo(q.right,q.bottom,q.left,q.bottom,R);x.arcTo(q.left,q.bottom,q.left,q.top,R);x.arcTo(q.left,q.top,q.right,q.top,R);x.fill()};
+    const paint=e=>{const q=e.getBoundingClientRect(),me=e.matches('.me');if(!q.width)return;x.save();if(e.matches('.msg,.later')){x.beginPath();x.rect(box.left,box.top,box.width,box.height);x.clip()}
+      if(!e.matches('h2,p')){x.fillStyle=me?'#e8e8e8':'#3f3f3f';rr(q,24)}
+      const w=document.createTreeWalker(e,4),r=document.createRange();let d;while(d=w.nextNode()){const s=getComputedStyle(d.parentNode);x.font=`${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;x.fillStyle=me?'#1c1c1c':'#fff';x.textBaseline='middle';
+        for(const k of d.data.matchAll(/\S+/g)){r.setStart(d,k.index);r.setEnd(d,k.index+k[0].length);const z=r.getBoundingClientRect();if(z.width)x.fillText(k[0],z.left,z.top+z.height/2,z.width)}}
+      x.restore()};
+    $$('h2,header p,.bar,.msg,.later,.chips button,form',st).forEach(paint);
+    const D=x.getImageData(0,0,pic.width,pic.height).data,step=W<=860?4.2:W*H>2.2e6?5.5:4.5,A=[];
+    for(let Y=0;Y<H;Y+=step)for(let X=0;X<W;X+=step){const a=X+Math.random()*step,b=Y+Math.random()*step,l=D[((Math.min(pic.height-1,b>>1))*pic.width+Math.min(pic.width-1,a>>1))*4]/255;
+      if(l<.05&&Math.random()>.42)continue;A.push(a,b,l<.05?Math.random()**3*.55:Math.max(.12,l),Math.random(),Math.random(),l<.05?1.5+Math.random():2.3+Math.random()*.9)}
+    n=A.length/6;g.bufferData(g.ARRAY_BUFFER,new Float32Array(A),g.STATIC_DRAW)}
+  dust={draw(F,E,t){if(!on){on=true;const k=Math.min(devicePixelRatio||1,1.5);c.width=W*k;c.height=H*k;g.viewport(0,0,c.width,c.height);g.uniform2f(L.res,W,H);g.uniform1f(L.dpr,k);c.style.display='block';shot()}
+      g.uniform1f(L.F,F);g.uniform1f(L.E,E);g.uniform1f(L.t,t);g.clear(g.COLOR_BUFFER_BIT);g.drawArrays(g.POINTS,0,n)},
+    off(){if(on){on=false;c.style.display='none'}}};
+}catch(e){console.warn(e);dust=null}
+
+/* ── один цикл на все ── */
+let dis=0;const mLens={e:$('#lens')},mChat={e:chatS.firstElementChild},lens=$('#lens').style;let covered=false,odd=false,last=performance.now(),t0=0,wp=0,first=true;
+function frame(now){
+  if((view.open&&!closing||reel.open&&!rshut)&&!first){last=now;return void requestAnimationFrame(frame)} // поки відкрита робота, вся сила на відео
+  // слабкий пристрій: зменшуємо роздільність графіки, а не плавність
+  const raw=now-last;if(raw<200&&Q>.5){seen++;if(raw>24)slow++;if(seen>=50){if(slow>25){Q=Math.max(.5,Q*.75);gl&&gl.size();bg&&bg.size()}seen=slow=0}}
+  const dt=Math.min(.1,(now-last)/1000);last=now;t0+=dt;
+  tx+=(mx-tx)*.06;ty+=(my-ty)*.06;hit*=Math.exp(-dt*5);warm*=Math.exp(-dt*1.3);vel=lerp(vel,(scrollY-sy)/Math.max(dt,.008)/1000,.15);sy=scrollY;flow+=calm?0:dt*(speed+Math.min(5,Math.abs(vel)*1.6));let orb=0;
+  rip.a+=dt;const y=scrollY,ct=geo.sec[3].t,ch=geo.sec[3].h-H,cp=clamp((y-ct)/ch);
+  if(!calm){
+    if(intro<1){intro=Math.min(1,intro+dt/3.8)}
+    const want=y<H*1.5?intro*(1-span(y,H*.05,H*.66)):0;
+    const was=asm;asm=intro<1?want:lerp(asm,want,1-Math.exp(-dt*9));if(want>=1&&asm>.997)asm=1;
+    if(was<.997&&asm>=.997){hit=1;ripple(W/2,H*.4)}
+    const R=Math.hypot(W/2,H*.56)+20,rad=R*io(clamp((y-(ct-H*.78))/(H*.66))),cs=chatS.firstElementChild.style;orb=rad;
+    // чат розпилюється на частинки знизу вгору, а слідом одразу піднімається нижня частина
+    const g=clamp((y-(ct+ch-H*.99))/(H*.74));dis=first||y>=ct+ch+H*.2?g:lerp(dis,g,1-Math.exp(-dt*14));if(Math.abs(dis-g)<.0015)dis=g;
+    covered=rad>=R-1&&dis<=0;
+    if(dis>0&&dis<1){
+      const F=Math.round(lerp(H+EDGE,-4,dis));cs.clipPath=lens.clipPath='none';lens.display='block';orb=0;erode(mLens,F);erode(mChat,F);dust&&dust.draw(F,ct+ch-y,t0);
+    }else{
+      dust&&dust.off();erode(mLens,null);erode(mChat,null);
+      lens.display=dis>=1||!rad?'none':'block';lens.clipPath=rad>=R-1?'none':`circle(${rad}px at 50% 56%)`;cs.clipPath=dis>=1||!rad?'circle(0px)':rad>=R-1?'none':`circle(${rad}px at 50% ${H*.56-Math.max(0,ct-y)}px)`;if(dis>=1)orb=0;
+    }
+    scenes(y,now);
+    if(y>ct)talk();
+  }else gallery(y);
+  if(calm){const b=chatS.getBoundingClientRect();if(b.top<H*.7)talk()}
+  mood+=((SECS[act].id==='contact'?1:0)-mood)*.04;if(!calm&&window.Matter)physics(dt);
+  // повністю відкритий чат закриває фон, тож малювати його не треба; на екранах 120 Гц фон малюємо через кадр
+  odd=!odd;if(!covered){if(bg&&(raw>12||odd))bg.draw(flow+20,orb,mood);gl&&gl.draw(t0,0)}wave();
+  const wasAct=act;act=0;geo.sec.forEach((q,i)=>{if(q.t<=y+H*.5)act=i});
+  if(first||wasAct!==act)$$('a[href^="#"]',menu).forEach(e=>e.hash==='#'+SECS[act].id?e.setAttribute('aria-current','true'):e.removeAttribute('aria-current'));
+  island(now,dt);
+  first=false;requestAnimationFrame(frame);
+}
+speak();
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{dust&&dust.off();layout()},120)});
+document.fonts&&document.fonts.ready.then(layout);
+new ResizeObserver(measure).observe($('main'));
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
