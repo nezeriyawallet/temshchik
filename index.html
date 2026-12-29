@@ -679,7 +679,7 @@ const track=$('.track'),cardsW=WORKS.map((w,i)=>{
   $('b',e).textContent=w.title;$('small',e).textContent=w.kind||'';
   const c=$('.cover',e);if(w.cover){const v=clip(w.cover+(W<=860?'-m':''),i===0);v.controls=false;v.style.objectPosition='50% 25%';c.append(v)}
   e.setAttribute('aria-label','Відкрити: '+w.title);
-  if(!w.parts){e.classList.add('soon');e.setAttribute('aria-label','Скоро буде додано');const q=document.createElement('span');q.className='sn';q.textContent='Скоро буде додано';c.append(q);$('u',e).remove()}
+  if(!w.parts){e.classList.add('soon');e.setAttribute('aria-label','Скоро буде додано');const q=document.createElement('span');q.className='sn';q.textContent='Скоро буде додано';c.append(q);$('.cap',e).remove()}
   e.onpointermove=v=>{const q=c.getBoundingClientRect();c.style.setProperty('--gx',v.clientX-q.left+'px');c.style.setProperty('--gy',v.clientY-q.top+'px')};e.onpointerleave=()=>{c.style.removeProperty('--gx');c.style.removeProperty('--gy')};
   e.onclick=()=>{if(moved>6)return;const k=at();k===i?w.parts&&show(i):slide(i)};
   track.append(e);return{e,in:e.firstChild,c,x:0,w:1}});
