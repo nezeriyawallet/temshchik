@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Портфоліо дизайнера</title>
-<meta name="description" content="Портфоліо дизайнера: моушн, інтерфейси та айдентика.">
+<title>Designer portfolio</title>
+<script>document.documentElement.classList.add("wait");setTimeout(function(){document.documentElement.classList.remove("wait")},5000)</script>
+<meta name="description" content="Designer portfolio: motion, interfaces and identity.">
 <meta name="theme-color" content="#060606">
 <meta property="og:type" content="website">
-<meta property="og:title" content="TEMSHCHIK. Дизайн, який рухається">
-<meta property="og:description" content="Портфоліо дизайнера: моушн, інтерфейси та айдентика.">
+<meta property="og:title" content="TEMSHCHIK. Design that moves">
+<meta property="og:description" content="Designer portfolio: motion, interfaces and identity.">
 <meta property="og:url" content="https://nezeriyawallet.github.io/temshchik/">
 <meta property="og:image" content="https://nezeriyawallet.github.io/temshchik/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -31,6 +32,7 @@ svg{display:block}
 #bg,#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 main{position:relative;z-index:1;overflow-x:clip}
 
+.wait main,.wait #isle{visibility:hidden}
 /* скло */
 .glass{position:relative;background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);
  box-shadow:inset 0 1px 1px rgba(255,255,255,.45),inset 0 -1px 1px rgba(255,255,255,.16),inset 0 0 14px rgba(255,255,255,.07),0 14px 40px rgba(0,0,0,.35)}
@@ -109,6 +111,7 @@ h1 .w span{display:inline-block}
  #rprev,#rnext{display:none}.rmid{gap:0}
 }
 
+.soon{cursor:default}.sn{position:absolute;inset:0;z-index:1;display:grid;place-items:center;padding:24px;text-align:center;font-size:clamp(26px,3.4vw,46px);line-height:1.1;font-weight:700;letter-spacing:-.03em;text-wrap:balance;text-shadow:none}.soon .cover{background:linear-gradient(150deg,#2b2b2b,#141414 60%)}
 /* сторінка роботи */
 dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#070707;color:var(--ink);overflow:hidden auto;overscroll-behavior:contain}
 dialog::backdrop{background:none}
@@ -386,6 +389,7 @@ const DICT={ // українська: [польська, російська, а�
  "Момент відео":["Pozycja wideo", "Момент видео", "Video position"],
  "Детальніше":["Szczegóły", "Подробнее", "Details"],
  "Наступна робота":["Następna praca", "Следующая работа", "Next work"],
+ "Скоро буде додано":["Wkrótce", "Скоро будет добавлено", "Coming soon"],
  "Місце для роботи":["Miejsce na pracę", "Место для работы", "Space for a work"],
  "Ця робота з'явиться тут незабаром.":["Ta praca pojawi się tu wkrótce.", "Эта работа скоро появится здесь.", "This work will appear here soon."],
  "Портфоліо дизайнера":["Portfolio projektanta", "Портфолио дизайнера", "Designer portfolio"],
@@ -469,7 +473,7 @@ const DICT={ // українська: [польська, російська, а�
  "Прототипи":["Prototypy", "Прототипы", "Prototypes"],
  "Мова":["Język", "Язык", "Language"]};
 const LANGS=[['uk','UA','Українська'],['pl','PL','Polski'],['ru','RU','Русский'],['en','EN','English']];
-let lang='uk';try{const q=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang');if(LANGS.some(l=>l[0]===q))lang=q}catch(e){}
+let lang='en';try{const q=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang');if(LANGS.some(l=>l[0]===q))lang=q}catch(e){}
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const t=s=>{ // ключ є сам український текст; складені підписи перекладаються частинами
   const n=LANGS.findIndex(l=>l[0]===lang)-1;if(n<0)return s;if(own(DICT,s))return DICT[s][n];
@@ -672,11 +676,12 @@ function clip(f,eager){const v=document.createElement('video');Object.assign(v,{
 const track=$('.track'),cardsW=WORKS.map((w,i)=>{
   const e=document.createElement('button');e.type='button';e.className='wcard';
   e.innerHTML=`<span><span class="cover" style="--c:${greys[i%6]}"></span><span class="cap"><span><b></b><small></small></span><u>Детальніше</u></span></span>`;
-  $('b',e).textContent=w.title;$('small',e).textContent=w.kind||'Місце для роботи';
+  $('b',e).textContent=w.title;$('small',e).textContent=w.kind||'';
   const c=$('.cover',e);if(w.cover){const v=clip(w.cover+(W<=860?'-m':''),i===0);v.controls=false;v.style.objectPosition='50% 25%';c.append(v)}
   e.setAttribute('aria-label','Відкрити: '+w.title);
+  if(!w.parts){e.classList.add('soon');e.setAttribute('aria-label','Скоро буде додано');const q=document.createElement('span');q.className='sn';q.textContent='Скоро буде додано';c.append(q);$('u',e).remove()}
   e.onpointermove=v=>{const q=c.getBoundingClientRect();c.style.setProperty('--gx',v.clientX-q.left+'px');c.style.setProperty('--gy',v.clientY-q.top+'px')};e.onpointerleave=()=>{c.style.removeProperty('--gx');c.style.removeProperty('--gy')};
-  e.onclick=()=>{if(moved>6)return;const k=at();k===i?show(i):slide(i)};
+  e.onclick=()=>{if(moved>6)return;const k=at();k===i?w.parts&&show(i):slide(i)};
   track.append(e);return{e,in:e.firstChild,c,x:0,w:1}});
 let moved=0,grab=null;
 const at=()=>{const m=track.scrollLeft+track.clientWidth/2;let b=0;cardsW.forEach((q,i)=>{if(Math.abs(q.x+q.w/2-m)<Math.abs(cardsW[b].x+cardsW[b].w/2-m))b=i});return b};
@@ -721,8 +726,8 @@ function fill(i){
   if(w.cover&&!(w.parts&&w.parts[0][0]===w.cover)){const b=E('div','lead-v'),v=clip(w.cover+(W<=860?'-m':''),true);v.setAttribute('aria-label',w.title);b.append(v);page.append(b);watch.observe(b)}
   (w.parts||[]).forEach(([f,name,txt])=>{const s=E('section','part'),d=E('div','show');[['d',''],['m','-m']].forEach(([c,x])=>{const b=E('div','scr '+c),v=clip(f+x);v.setAttribute('aria-label',w.title+': '+name);b.append(v);d.append(b)});s.append(E('h3','',name),E('p','',txt),d);page.append(s);watch.observe(s)});
   if(!w.parts){const b=E('div','blank');b.style.setProperty('--c',greys[cur%6]);page.append(b)}
-  const f=E('div','fin'),n=E('button','btn glass','Наступна робота');n.type='button';n.onclick=()=>{const k=(cur+1)%WORKS.length;const go=()=>{fill(k);view.scrollTop=0;slide(k)};if(calm)return go();page.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-60px)'}],{duration:220,easing:'ease-in'}).onfinish=()=>{go();page.animate([{opacity:0,transform:'translateY(90px)'},{opacity:1,transform:'none'}],{duration:600,easing:'cubic-bezier(.16,1,.3,1)'})}};
-  if(w.link&&w.parts)f.append(go());f.append(n);page.append(f);tr(page);
+  const f=E('div','fin'),n=E('button','btn glass','Наступна робота');n.type='button';let k=(cur+1)%WORKS.length;while(!WORKS[k].parts&&k!==cur)k=(k+1)%WORKS.length;n.onclick=()=>{const go=()=>{fill(k);view.scrollTop=0;slide(k)};if(calm)return go();page.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-60px)'}],{duration:220,easing:'ease-in'}).onfinish=()=>{go();page.animate([{opacity:0,transform:'translateY(90px)'},{opacity:1,transform:'none'}],{duration:600,easing:'cubic-bezier(.16,1,.3,1)'})}};
+  if(w.link&&w.parts)f.append(go());if(k!==cur)f.append(n);page.append(f);tr(page);
 }
 const rest=on=>{resting=on;if(!calm)seenV.forEach(v=>on?v.pause():v.play().catch(()=>{}))};
 function show(i){fill(i);rest(true);view.showModal();view.scrollTop=0;$('#shut').focus({preventScroll:true});if(calm)return;
@@ -943,7 +948,7 @@ function scenes(y){
 let sk=0;addEventListener('scroll',()=>$('#cur').classList.remove('on'),{passive:true});
 addEventListener('pointerdown',e=>{if(!calm&&e.target.closest&&!e.target.closest('#isle,dialog,input'))ripple(e.clientX,e.clientY)});
 addEventListener('pointermove',e=>{
-  const c=$('#cur'),t=e.target.closest&&e.target.closest('.wcard,.vcard');c.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;
+  const c=$('#cur'),t=e.target.closest&&e.target.closest('.wcard:not(.soon),.vcard');c.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;
   const on=fine&&!!t&&!view.open&&!reel.open;c.classList.toggle('on',on);if(on)c.firstChild.textContent=tt('Відкрити');
   if(calm||!fine||performance.now()-sk<70||Math.hypot(e.movementX,e.movementY)<5)return;sk=performance.now();
   const f=document.createElement('span');f.className='fly';f.style.color='#fff';f.innerHTML=ICON.star;document.body.append(f);const a=Math.random()*6.28,s=.25+Math.random()*.7,x=e.clientX-10,y=e.clientY-10;
@@ -1027,7 +1032,7 @@ function frame(now){
   island(now,dt);
   first=false;requestAnimationFrame(frame);
 }
-speak();
+speak();root.classList.remove('wait');
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{dust&&dust.off();layout()},120)});
 document.fonts&&document.fonts.ready.then(layout);
 new ResizeObserver(measure).observe($('main'));
